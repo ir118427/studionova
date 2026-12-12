@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Richting C — Sterrenbeeld</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#F8F4EE;--zand:#E8D8C7;--poeder:#EDD5CF;--brons:#D9B394;--esp:#241913;--soft:#BFAE9F}
+*{box-sizing:border-box}body{margin:0;background:var(--esp);color:#F3EBE2;font:300 16px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:center;padding:110px 18px 60px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.nav{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(1180px,94vw);display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 12px;border-radius:999px;background:rgba(248,244,238,.06);border:1px solid rgba(248,244,238,.14);backdrop-filter:blur(14px)}
+.nav .lg{background:var(--creme);border-radius:999px;padding:3px 14px;display:flex}.nav img{height:36px}
+.nav a.b{min-height:46px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;background:var(--brons);color:var(--esp);text-decoration:none;font-size:14px}
+.ring{position:relative;width:min(78vw,640px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(217,179,148,.45);display:grid;place-items:center}
+.ring::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(217,179,148,.15)}
+.star{width:22%;color:var(--brons);filter:drop-shadow(0 0 30px rgba(237,213,207,.35));transition:transform .25s ease-out}
+h1{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;font:400 clamp(30px,5vw,64px)/1.15 "Playfair Display",serif;letter-spacing:.14em;text-transform:uppercase}
+h1 span{display:block}h1 .gap{height:clamp(110px,20vw,190px)}
+.dev{position:absolute;width:clamp(90px,11vw,140px);aspect-ratio:9/18;border-radius:20px;border:5px solid #120c09;background:linear-gradient(170deg,#FBF6EE,#E9D8BE);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);display:grid;place-items:center;text-align:center;color:#4E3420;font:400 13px "Playfair Display",serif;padding:8px}
+.dev.a{left:-4%;top:58%;transform:rotate(-8deg)}.dev.b{right:-3%;top:10%;transform:rotate(7deg);background:linear-gradient(170deg,#6A2433,#2E0F15);color:#F1DFC6}
+.under{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+@media(max-width:760px){.dev{display:none}}
+</style></head><body>
+<section class="hero">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div class="nav"><span class="lg"><img src="assets/studio-nova-logo.svg" alt="Studio Nova"></span><a class="b" href="#">Offerte aanvragen</a></div>
+ <div class="ring">
+  <svg class="star" id="star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0c2.2 26.6 23.4 47.8 50 50-26.6 2.2-47.8 23.4-50 50C47.8 73.4 26.6 52.2 0 50 26.6 47.8 47.8 26.6 50 0z"/></svg>
+  <h1><span>Online uitstraling</span><span class="gap"></span><span>die blijft hangen</span></h1>
+  <div class="dev a">Sam's Beauty Clinic</div><div class="dev b">Scripto Students</div>
+ </div>
+ <div class="under"><span>Websites</span><span>Logo en huisstijl</span><span>Social content</span><span>Digitale uitnodigingen</span></div>
+</section>
+<script>{
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,S=[];
+function size(){W=c.width=c.clientWidth*devicePixelRatio;H=c.height=c.clientHeight*devicePixelRatio;S=Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6}))}
+size();addEventListener('resize',size);
+function draw(t){x.clearRect(0,0,W,H);for(const s of S){x.globalAlpha=.25+.35*Math.sin(t/1400+s.p)**2;x.fillStyle='#EDD5CF';x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,7);x.fill()}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+const st=document.getElementById('star');addEventListener('pointermove',e=>{const dx=(e.clientX/innerWidth-.5)*24,dy=(e.clientY/innerHeight-.5)*24;st.style.transform=`translate(${dx}px,${dy}px) rotate(${dx}deg)`});
+}</script>
+</body></html>

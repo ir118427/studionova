@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Richting B — Lookbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#F8F4EE;--zand:#E8D8C7;--poeder:#EDD5CF;--brons:#70492F;--ink:#33251E;--soft:#6B5547}
+*{box-sizing:border-box}body{margin:0;background:var(--zand);color:var(--ink);font:300 16px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:22px clamp(18px,3vw,40px)}
+.mast{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft)}
+.mast img{height:44px}.mast nav{display:flex;gap:26px}
+.stage{position:relative;display:grid;place-items:center}
+.word{position:absolute;inset:auto 0;top:50%;transform:translateY(-50%);text-align:center;font:400 clamp(64px,16vw,250px)/.85 "Playfair Display",serif;letter-spacing:.06em;color:var(--brons);white-space:nowrap}
+.word.front{color:transparent;-webkit-text-stroke:1px var(--brons);z-index:3;clip-path:inset(62% 0 0 0)}
+.fig{position:relative;z-index:2;width:min(34vw,360px);aspect-ratio:3/4.4;border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 40px 80px -40px rgba(46,33,27,.6)}
+.fig img{width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.side{position:absolute;z-index:4;max-width:230px;font-size:14px;color:var(--soft)}
+.side.l{left:0;bottom:12%}.side.r{right:0;top:14%;text-align:right}
+.side b{display:block;font:400 22px/1.2 "Playfair Display",serif;color:var(--ink);margin-bottom:8px;font-style:italic}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:13px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--brons);color:var(--creme);text-decoration:none;font-size:15px}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(112,73,47,.25);border-bottom:1px solid rgba(112,73,47,.25);padding:14px 0;margin-top:22px;font:italic 400 22px "Playfair Display",serif;color:var(--brons)}
+.ticker span{display:inline-block;animation:t 28s linear infinite}
+@keyframes t{to{transform:translateX(-50%)}}
+@media(max-width:760px){.mast nav{display:none}.fig{width:64vw}.side{position:static;max-width:none;text-align:left!important;margin-top:18px}.stage{display:flex;flex-direction:column;justify-content:center;padding-top:20px}.word{top:30%}}
+</style></head><body>
+<section class="hero">
+ <div class="mast"><img src="assets/studio-nova-logo.svg" alt="Studio Nova"><nav><span>Werk</span><span>Diensten</span><span>Traject</span><span>Prijzen</span><span>Contact</span></nav></div>
+ <div class="stage">
+  <div class="word" aria-hidden="true">STUDIO NOVA</div>
+  <div class="fig"><img src="assets/avatar-staand.jpg" alt=""></div>
+  <div class="word front" aria-hidden="true">STUDIO NOVA</div>
+  <div class="side r"><b>Websites en merken op maat</b>Voor salons, bruidsboetieks, ziana's en merken die verzorgd online willen staan.</div>
+  <div class="side l"><b>Collectie 2026</b>Live klantwerk: Sam's Beauty Clinic, Scripto Students.</div>
+ </div>
+ <div class="foot"><span>Creative Design Studio, Nederland</span><a class="btn" href="#">Vraag een offerte aan</a></div>
+ <div class="ticker"><span>Websites &nbsp;✦&nbsp; Logo en huisstijl &nbsp;✦&nbsp; Social content &nbsp;✦&nbsp; Digitale uitnodigingen &nbsp;✦&nbsp; Boekingssystemen &nbsp;✦&nbsp; Websites &nbsp;✦&nbsp; Logo en huisstijl &nbsp;✦&nbsp; Social content &nbsp;✦&nbsp; Digitale uitnodigingen &nbsp;✦&nbsp; Boekingssystemen &nbsp;✦&nbsp;</span></div>
+</section>
+</body></html>

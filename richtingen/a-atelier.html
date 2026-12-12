@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Nova — Creative Design Studio</title>
+<meta name="claude:search" content="Homepage van Studio Nova, een creatieve designstudio in Nederland voor websites, logo's, huisstijlen en digitale uitnodigingen. Bezoekers bekijken diensten, echt klantwerk, het traject, prijzen en vragen een offerte aan. Atelier-sfeer met bogen, kleurstalen, crème, zand, espresso, brons en poederroze, Playfair-koppen en het SN-sterlogo. Portfoliowebsite voor een designstudio.">
+<meta name="description" content="Studio Nova ontwerpt websites, logo's, huisstijlen en digitale uitnodigingen voor ondernemers in Nederland. Bekijk het werk en vraag vrijblijvend een offerte aan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Studio Nova: het atelier. Bogen, kleurstalen en de ster uit het logo; koppen in brede Playfair-kapitalen. */
+:root{color-scheme:light dark;
+--creme:light-dark(#F8F4EE,#1C1512);--zand:light-dark(#E8D8C7,#2A201B);--taupe:#C9B6A3;
+--ink:light-dark(#33251E,#F3EBE2);--soft:light-dark(#6B5547,#CDBDAE);
+--brons:light-dark(#70492F,#D9B394);--poeder:light-dark(#EDD5CF,#4A3532);--poederdiep:light-dark(#A86F64,#EBC2B7);
+--line:light-dark(rgba(112,73,47,.22),rgba(243,235,226,.16));--espresso:#2E211B;--paper:#F8F4EE;
+--serif:"Playfair Display",Georgia,serif;--sans:Montserrat,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--creme);color:var(--ink);font:300 16.5px/1.7 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}
+h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;letter-spacing:.12em}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font:400 15px var(--sans);letter-spacing:.02em;text-decoration:none;border:1px solid var(--brons);cursor:pointer;transition:background .3s,color .3s}
+.btn.fill{background:var(--brons);color:var(--creme)}.btn.fill:hover{background:var(--ink)}
+.btn.line{color:var(--brons);background:transparent}.btn.line:hover{background:var(--brons);color:var(--creme)}
+:focus-visible{outline:2px solid var(--poederdiep);outline-offset:3px}
+.ai{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--paper);background:rgba(46,33,27,.5);padding:4px 12px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:14px 0 auto;z-index:50;padding:0 14px}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:8px 8px 8px 12px;border-radius:999px;background:light-dark(rgba(248,244,238,.7),rgba(28,21,18,.72));backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+.nav-logo{display:flex;align-items:center;height:46px;padding:2px 14px;border-radius:999px;background:var(--paper)}
+.nav-logo img{height:38px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}.nav ul a:hover{color:var(--brons)}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.menu-btn span{display:block;width:16px;height:1px;background:currentColor;margin:4px auto}
+@media(max-width:940px){.nav ul{display:none}.nav ul.open{display:flex;flex-direction:column;position:absolute;top:72px;left:14px;right:14px;padding:26px;border-radius:28px;background:var(--creme);border:1px solid var(--line);gap:18px;font-size:18px}.menu-btn{display:block}.nav .btn{display:none}}
+</style>
+<nav class="nav" aria-label="Hoofdmenu">
+ <div class="bar">
+  <a class="nav-logo" href="#top" aria-label="Studio Nova, naar boven"><img src="assets/studio-nova-logo.svg" alt="Studio Nova — Creative Design Studio"></a>
+  <ul id="menu">
+   <li><a href="#diensten">Diensten</a></li><li><a href="#werk">Werk</a></li><li><a href="#traject">Traject</a></li><li><a href="#prijzen">Prijzen</a></li><li><a href="#vragen">Vragen</a></li><li><a href="#offerte">Contact</a></li>
+  </ul>
+  <a class="btn fill" href="#offerte">Offerte aanvragen</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu openen"><span></span><span></span></button>
+ </div>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--zand);padding:140px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,72px);text-transform:uppercase;letter-spacing:.08em;line-height:1.08}
+.hero .sub{margin-top:28px;max-width:31em;color:var(--soft);font-size:17.5px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.board{position:relative;aspect-ratio:4/5;max-width:520px;justify-self:end;width:100%}
+.arch-bg{position:absolute;inset:6% -8% 0 14%;background:var(--poeder);border-radius:999px 999px 0 0}
+.arch{position:absolute;inset:0 16% 4% 0;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(46,33,27,.55);animation:open 1.4s cubic-bezier(.2,.7,.2,1) both}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.arch .ai{top:16%;bottom:auto}
+@keyframes open{from{clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px)}to{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}}
+.seal{position:absolute;right:2%;top:10%;width:clamp(96px,12vw,140px);aspect-ratio:1;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 14px 30px -18px rgba(46,33,27,.5);animation:spin 2.4s .6s cubic-bezier(.2,.7,.2,1) both}
+.seal svg{width:84%;height:84%;color:#70492F}
+@keyframes spin{from{transform:rotate(-120deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.swatch{position:absolute;right:0;bottom:0;width:min(62%,300px);background:var(--paper);border-radius:14px;padding:14px 16px 12px;box-shadow:0 20px 40px -24px rgba(46,33,27,.5);animation:rise 1s 1s both}
+.swatch .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.swatch .chips i{aspect-ratio:3/4;border-radius:6px}
+.swatch p{font-size:12px;color:#6B5547;margin-top:10px;display:flex;justify-content:space-between}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hero{padding:118px 0 70px}.hero .wrap{grid-template-columns:1fr}.board{justify-self:center;max-width:420px;order:-1}}
+</style>
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Websites en merken met de zorg van een atelier</h1>
+   <p class="sub">Studio Nova ontwerpt websites, logo's, huisstijlen en digitale uitnodigingen voor ondernemers die verzorgd online willen staan. Elk detail op maat, zoals een jurk die precies past.</p>
+   <div class="acts"><a class="btn fill" href="#offerte">Vraag een offerte aan</a><a class="btn line" href="#werk">Bekijk het werk</a></div>
+  </div>
+  <div class="board" aria-label="Moodboard van Studio Nova">
+   <div class="arch-bg"></div>
+   <div class="arch"><img src="assets/avatar-staand.jpg" alt="De Studio Nova-avatar in de studio, met een laptop onder de arm"><span class="ai">AI-avatar van Studio Nova</span></div>
+   <div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width=".8"/><path fill="currentColor" d="M50 16c1.6 18.6 15.4 32.4 34 34-18.6 1.6-32.4 15.4-34 34-1.6-18.6-15.4-32.4-34-34 18.6-1.6 32.4-15.4 34-34z"/></svg></div>
+   <div class="swatch"><div class="chips"><i style="background:#F8F4EE;border:1px solid #E3D6C8"></i><i style="background:#E8D8C7"></i><i style="background:#EDD5CF"></i><i style="background:#8B6A52"></i><i style="background:#33251E"></i></div><p><span>Kleurstaal Studio Nova</span><span>5 tinten</span></p></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.statement{background:var(--espresso);color:#F3EBE2;padding:clamp(70px,10vw,130px) 0}
+.statement p{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.8vw,48px);line-height:1.25;max-width:22em}
+.statement span{display:block;margin-top:28px;font:300 15px var(--sans);color:#CDBDAE;max-width:34em;font-style:normal}
+</style>
+<section class="statement" aria-label="Waarom het eerste beeld telt">
+ <div class="wrap">
+  <p>Een nieuwe klant besluit in een paar seconden of je zaak bij haar past. Die eerste seconden ontwerpen wij.</p>
+  <span>Daarom begint elk project bij jouw klant: wat ze moet zien, voelen en kunnen doen voordat ze een afspraak maakt of een bericht stuurt.</span>
+ </div>
+</section>
+
+<style>
+.svc{padding:clamp(80px,10vw,130px) 0}
+.svc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:50px}
+.svc .top p{max-width:28em;color:var(--soft)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.row .chip{width:56px;height:72px;border-radius:999px 999px 8px 8px}
+.row h3{font-size:clamp(24px,2.8vw,34px)}
+.row p{color:var(--soft);max-width:34em}
+@media(max-width:760px){.row{grid-template-columns:44px minmax(0,1fr);gap:8px 18px}.row .chip{width:40px;height:52px;grid-row:span 2}.row p{grid-column:2}}
+</style>
+<section class="svc" id="diensten">
+ <div class="wrap">
+  <div class="top"><h2>Diensten</h2><p>Van het eerste logo tot een website met boekingssysteem. Je werkt met één studio, dus kleuren, letters en toon komen overal hetzelfde terug.</p></div>
+  <div class="rows" id="rows"></div>
+ </div>
+</section>
+
+<style>
+.work{background:var(--zand);padding:clamp(80px,10vw,130px) 0}
+.work .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:46px}
+.work .top p{max-width:30em;color:var(--soft)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.case{text-decoration:none;display:flex;flex-direction:column;gap:18px}
+.stage{position:relative;aspect-ratio:5/4;border-radius:22px;overflow:hidden;display:grid;place-items:center;padding:8%}
+.phone{width:44%;aspect-ratio:9/19;border-radius:28px;border:6px solid #2E211B;background:#2E211B;box-shadow:0 30px 50px -28px rgba(0,0,0,.6);overflow:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.case:hover .phone{transform:translateY(-8px)}
+.phone .scr{height:100%;border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;padding:18px 12px 14px;text-align:center}
+.phone .scr small{font-size:9px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.phone .scr b{font-family:var(--serif);font-weight:400;font-size:clamp(15px,1.8vw,22px);line-height:1.15}
+.phone .scr em{display:block;margin:0 auto;font-style:normal;font-size:9px;padding:6px 12px;border-radius:99px;border:1px solid currentColor;opacity:.85}
+.case h3{font-size:26px}
+.case .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--soft);font-size:14px}
+.case .meta a{color:var(--brons)}
+.note{margin-top:26px;font-size:13px;color:var(--soft)}
+@media(max-width:760px){.cases{grid-template-columns:1fr}}
+</style>
+<section class="work" id="werk">
+ <div class="wrap">
+  <div class="top"><h2>Werk</h2><p>Gelanceerd klantwerk, live en in gebruik. Concepten en inspiratieontwerpen staan op Instagram en zijn daar altijd als concept gemarkeerd.</p></div>
+  <div class="cases" id="cases"></div>
+  <p class="note">De telefoonschermen zijn een voorlopige weergave; ze worden vervangen door schermafbeeldingen van de live websites.</p>
+ </div>
+</section>
+
+<style>
+.flow{padding:clamp(80px,10vw,130px) 0}
+.flow .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:56px}
+.flow .top p{color:var(--soft);max-width:30em}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line)}
+.steps li{position:relative;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--creme);border:1px solid var(--brons);color:var(--brons);font:400 14px var(--serif);margin-bottom:18px;position:relative}
+.steps h3{font-size:19px;margin-bottom:8px}.steps p{font-size:14.5px;color:var(--soft)}
+@media(max-width:900px){.flow .top{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:26px}.steps::before{left:15px;right:auto;top:0;bottom:0;width:1px;height:auto}.steps li{padding-left:54px}.steps li::before{position:absolute;left:0;top:0;margin:0}}
+</style>
+<section class="flow" id="traject">
+ <div class="wrap">
+  <div class="top"><h2>Het traject</h2><p>Zes vaste stappen, met afspraken vooraf op papier. Zo weet je altijd waar je staat, wat het kost en wanneer je iets van me hoort.</p></div>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<style>
+.price{background:var(--poeder);padding:clamp(80px,10vw,130px) 0}
+.price .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:start}
+.price .lead{margin-top:20px;color:var(--soft);max-width:28em}
+.card{background:var(--paper);color:#33251E;border-radius:999px 999px 24px 24px;padding:70px clamp(22px,4vw,48px) 30px;position:relative}
+.card::before{content:"";position:absolute;left:50%;top:26px;width:18px;height:18px;transform:translateX(-50%);background:#70492F;clip-path:path("M9 0c.4 4.6 4 8.2 9 9-5 .8-8.6 4.4-9 9-.4-4.6-4-8.2-9-9 5-.8 8.6-4.4 9-9z")}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px dashed rgba(112,73,47,.3)}
+.card li span{display:flex;flex-direction:column}.card small{color:#6B5547;font-size:13px}
+.card li b{font-family:var(--serif);font-weight:400;font-size:22px;color:#70492F;white-space:nowrap}
+.card .kor{margin-top:18px;font-size:13.5px;color:#6B5547;text-align:center}
+@media(max-width:860px){.price .wrap{grid-template-columns:1fr}}
+</style>
+<section class="price" id="prijzen">
+ <div class="wrap">
+  <div><h2>Prijzen</h2><p class="lead">Je krijgt altijd eerst een offerte met wat er wel en niet in zit, het aantal feedbackrondes en de planning. Bij akkoord betaal je 50% aanbetaling.</p><a class="btn line" style="margin-top:30px" href="#offerte">Vraag een offerte aan</a></div>
+  <div class="card"><ul id="plist"></ul><p class="kor">Studio Nova valt onder de kleineondernemersregeling (KOR): er komt geen btw bij.</p></div>
+ </div>
+</section>
+
+<style>
+.about{padding:clamp(80px,10vw,130px) 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center}
+.about figure{margin:0;position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;max-width:440px}
+.about figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.about p{color:var(--soft);margin-top:18px;max-width:34em}
+.about ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.about li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start}
+.about li svg{width:14px;height:14px;margin-top:6px;color:var(--brons)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about" id="over">
+ <div class="wrap">
+  <figure><img src="assets/avatar-fauteuil.jpg" alt="De Studio Nova-avatar in een fauteuil naast boeken over webdesign en branding"><span class="ai">AI-avatar van Studio Nova</span></figure>
+  <div>
+   <h2>Over Studio Nova</h2>
+   <p>Studio Nova is een kleine creatieve designstudio in Nederland. Je hebt één vast aanspreekpunt, van het kennismakingsgesprek tot na de livegang.</p>
+   <p>De meeste klanten komen uit beauty, bruidsmode en fashion: salons, klinieken, bruidsboetieks, ziana's en kledingmerken. Maar elke ondernemer die verzorgd online wil staan, is welkom.</p>
+   <ul id="vals"></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.faq{background:var(--zand);padding:clamp(80px,10vw,130px) 0}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,70px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:21px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:var(--brons);clip-path:path("M7 0c.3 3.6 3.1 6.4 7 7-3.9.6-6.7 3.4-7 7-.3-3.6-3.1-6.4-7-7 3.9-.6 6.7-3.4 7-7z");transition:transform .4s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--soft);max-width:40em}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="faq" id="vragen">
+ <div class="wrap">
+  <h2>Vragen</h2>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<style>
+.contact{background:var(--espresso);color:#F3EBE2;padding:clamp(80px,10vw,130px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px)}
+.contact h2{color:#F3EBE2}.contact .intro{color:#CDBDAE;margin-top:20px;max-width:28em}
+.contact .intro a{color:#EBC2B7}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#CDBDAE}
+.full{grid-column:1/-1}
+input,select,textarea{font:300 16px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid rgba(243,235,226,.22);background:rgba(243,235,226,.05);color:#F3EBE2;min-height:50px}
+select option{color:#2E211B}textarea{min-height:140px;resize:vertical}
+.check{flex-direction:row;align-items:flex-start;gap:12px}.check input{min-height:auto;width:18px;height:18px;margin-top:3px;accent-color:#D9B394}
+.contact .btn.fill{background:#D9B394;border-color:#D9B394;color:#2E211B}.contact .btn.fill:hover{background:#F3EBE2}
+#formMsg{color:#EBC2B7}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="offerte">
+ <div class="wrap">
+  <div><h2>Offerte aanvragen</h2><p class="intro">Vertel me over je zaak. Ik reageer binnen twee werkdagen met vragen of een voorstel op maat. Liever direct contact? Stuur een DM met het woord WEBSITE naar <a href="https://www.instagram.com/studionova.creative/">@studionova.creative</a>.</p></div>
+  <form id="quote" novalidate>
+   <label>Naam<input name="naam" autocomplete="name" required></label>
+   <label>Bedrijfsnaam<input name="bedrijf" autocomplete="organization"></label>
+   <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+   <label>Waar gaat het om?<select name="dienst"><option>Website</option><option>Logo of huisstijl</option><option>Social content</option><option>Digitale uitnodiging</option><option>Iets anders</option></select></label>
+   <label class="full">Wat moet het voor je doen?<textarea name="wens" placeholder="Bijvoorbeeld: klanten moeten direct een pasafspraak kunnen maken"></textarea></label>
+   <label class="check full"><input type="checkbox" name="akkoord" required>Studio Nova mag mijn gegevens gebruiken om op deze aanvraag te reageren, zoals beschreven in de privacyverklaring.</label>
+   <div class="full"><button class="btn fill" type="submit">Aanvraag versturen</button></div>
+   <p id="formMsg" class="full" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{background:var(--creme);padding:80px 0 34px;text-align:center}
+footer .logo{display:inline-block;background:var(--paper);border-radius:24px;padding:18px 26px}
+footer .logo img{width:min(320px,70vw)}
+footer nav ul{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;font-size:14px}
+footer nav a{text-decoration:none;color:var(--soft)}footer nav a:hover{color:var(--brons)}
+.legal{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--soft);text-align:left}
+</style>
+<footer>
+ <div class="wrap">
+  <span class="logo"><img src="assets/studio-nova-logo.svg" alt="Studio Nova — Creative Design Studio"></span>
+  <nav aria-label="Footer"><ul><li><a href="#diensten">Diensten</a></li><li><a href="#werk">Werk</a></li><li><a href="#traject">Traject</a></li><li><a href="#prijzen">Prijzen</a></li><li><a href="#offerte">Offerte aanvragen</a></li><li><a href="https://www.instagram.com/studionova.creative/">Instagram</a></li></ul></nav>
+  <div class="legal"><span>© <span id="yr"></span> Studio Nova, Creative Design Studio</span><span>Algemene voorwaarden, privacyverklaring en cookiebeleid volgen</span><span>KVK-nummer: nog in te vullen</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const svcs=[
+ ['#E8D8C7','Websites','Een website op maat die op je telefoon net zo mooi is als op je laptop, met basis-SEO en livegang.'],
+ ['#EDD5CF','Logo en huisstijl','Logo, kleuren en lettertypes die samen herkenbaar zijn, van visitekaartje tot Instagram.'],
+ ['#C9B6A3','Social content','Posts, carrousels en promotiebeelden in jouw stijl, voor een lancering, actie of vaste feed.'],
+ ['#F3E6DF','Digitale uitnodigingen','Geanimeerde uitnodigingen en geboortekaartjes voor bruiloft, henna, nikah of geboorte.'],
+ ['#8B6A52','Boekingen en koppelingen','Afspraakplanner, boekingssysteem met bevestigingsmail, WhatsApp-knop en nieuwsbrief.'],
+ ['#33251E','Hosting en onderhoud','Hosting, SSL, back-ups en kleine aanpassingen, zodat je website zorgeloos blijft draaien.']];
+document.getElementById('rows').innerHTML=svcs.map(([c,t,d])=>`<div class="row"><span class="chip" style="background:${c}"></span><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const cases=[
+ {n:"Sam's Beauty Clinic",k:'Beautyclinic',u:'https://www.samsbeautyclinic.nl',d:'samsbeautyclinic.nl',t:'Website met webshop en behandelingen',stage:'#F1E6D6',bg:'linear-gradient(170deg,#FBF6EE,#E9D8BE)',c:'#4E3420',cta:'Bekijk behandelingen'},
+ {n:'Scripto Students',k:'Onderwijs',u:'https://www.scriptostudents.nl',d:'scriptostudents.nl',t:'Website en huisstijl',stage:'#E9DCD3',bg:'linear-gradient(170deg,#6A2433,#2E0F15)',c:'#F1DFC6',cta:'Meer informatie'}];
+document.getElementById('cases').innerHTML=cases.map(c=>`<a class="case" href="${c.u}"><div class="stage" style="background:${c.stage}"><div class="phone"><div class="scr" style="background:${c.bg};color:${c.c}"><small>${c.k}</small><b>${c.n}</b><em>${c.cta}</em></div></div></div><h3>${c.n}</h3><div class="meta"><span>${c.t}</span><span style="color:var(--brons)">${c.d}</span></div></a>`).join('');
+
+const steps=[
+ ['Kennismaking','Je stuurt een bericht of vult het formulier in. In een kort gesprek bespreken we je wensen.'],
+ ['Offerte','Wat erin zit, wat niet, het aantal feedbackrondes en de planning.'],
+ ['Akkoord','Na je akkoord en 50% aanbetaling plannen we de start. Jij levert teksten en beelden aan.'],
+ ['Ontwerp','Ik maak het eerste ontwerp. Je geeft je feedback per ronde in één bericht.'],
+ ['Goedkeuring','Na de afgesproken rondes keur je het ontwerp schriftelijk goed.'],
+ ['Livegang','Na de eindbetaling gaat alles live. Daarna kun je kiezen voor hosting en onderhoud.']];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+const prices=[
+ ['Website op maat','Vaste prijs','€ 1.600'],
+ ['Extra pagina','Per pagina','€ 80'],
+ ['Webshop','Uitbreiding op je website','€ 459'],
+ ['Online boekingssysteem','Inclusief bevestigingsmail','€ 395'],
+ ['Hosting en onderhoud','SSL, back-ups en kleine aanpassingen, per maand','€ 25'],
+ ['Logo, huisstijl en uitnodigingen','Prijs op maat','Op offerte']];
+document.getElementById('plist').innerHTML=prices.map(([a,b,c])=>`<li><span>${a}<small>${b}</small></span><b>${c}</b></li>`).join('');
+
+const s='<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M7 0c.3 3.6 3.1 6.4 7 7-3.9.6-6.7 3.4-7 7-.3-3.6-3.1-6.4-7-7 3.9-.6 6.7-3.4 7-7z"/></svg>';
+document.getElementById('vals').innerHTML=['Eén aanspreekpunt en korte lijnen','Geen standaardtemplate: elk ontwerp op maat','Afspraken over prijs, rondes en planning vooraf op papier'].map(v=>`<li>${s}<span>${v}</span></li>`).join('');
+
+const faqs=[
+ ['Hoe werkt de betaling?','Tot en met € 150 betaal je vooraf. Daarboven betaal je 50% bij akkoord; in de offerte staat wanneer de tweede helft volgt. Je hebt per factuur 14 dagen om te betalen.'],
+ ['Hoeveel feedbackrondes krijg ik?','Bij een uitnodiging of socialmediapost hoort één kleine correctieronde. Bij een website staat het aantal rondes in je offerte. Extra werk kost € 60 per uur, en je hoort altijd vooraf de prijs.'],
+ ['Rekenen jullie btw?','Nee. Studio Nova valt onder de kleineondernemersregeling (KOR), dus er komt geen btw bij de genoemde prijzen.'],
+ ['Krijg ik de bronbestanden?','Bronbestanden zijn een betaalde optie. Wat je standaard ontvangt, staat in je offerte.'],
+ ['Wie regelt domein en hosting?','In je offerte staat of domein en hosting zijn inbegrepen. Je domein staat altijd op jouw naam.'],
+ ['Mag mijn ontwerp in jullie portfolio?','Dat leggen we vooraf samen vast. Wil je het eerst zelf onthullen? Geef dan je lanceringsdatum door.']];
+document.getElementById('faqList').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const menu=document.getElementById('menu'),mb=document.getElementById('menuBtn');
+mb.addEventListener('click',()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+const f=document.getElementById('quote'),msg=document.getElementById('formMsg');
+f.addEventListener('submit',e=>{e.preventDefault();
+ if(!f.checkValidity()){msg.textContent='Vul je naam en e-mailadres in en geef toestemming voor het gebruik van je gegevens.';return}
+ msg.textContent='Dit is een preview: het formulier is nog niet gekoppeld, dus er is niets verstuurd. Stuur voor nu een DM naar @studionova.creative.'});
+}
+</script>
+</body>
+</html>
