@@ -21,7 +21,7 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--creme);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}
-h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;letter-spacing:.12em}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.005em;line-height:1.08}
 h2::before{content:"";display:block;width:34px;height:34px;margin-bottom:18px;border:1px solid var(--brons);border-radius:50%;background:radial-gradient(circle at 50% 0,var(--poederdiep) 0 3px,transparent 4px);opacity:.85}
 .hero h2::before{display:none}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight:500}
@@ -275,7 +275,7 @@ select option{color:#2E211B}textarea{min-height:140px;resize:vertical}
    <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
    <label>Waar gaat het om?<select name="dienst"><option>Website</option><option>Logo of huisstijl</option><option>Social content</option><option>Digitale uitnodiging</option><option>Iets anders</option></select></label>
    <label class="full">Wat moet het voor je doen?<textarea name="wens" placeholder="Bijvoorbeeld: klanten moeten direct een pasafspraak kunnen maken"></textarea></label>
-   <label class="check full"><input type="checkbox" name="akkoord" required>Studio Nova mag mijn gegevens gebruiken om op deze aanvraag te reageren, zoals beschreven in de privacyverklaring.</label>
+   <label class="check full"><input type="checkbox" name="akkoord" required>Studio Nova mag mijn gegevens gebruiken om op deze aanvraag te reageren, zoals beschreven in de <a href="privacyverklaring.html" style="color:#EBC2B7">privacyverklaring</a>.</label>
    <div class="full"><button class="btn fill" type="submit">Aanvraag versturen</button></div>
    <p id="formMsg" class="full" role="status"></p>
   </form>
@@ -294,7 +294,7 @@ footer nav a{text-decoration:none;color:var(--soft)}footer nav a:hover{color:var
  <div class="wrap">
   <span class="logo"><img src="assets/studio-nova-logo.svg" alt="Studio Nova — Creative Design Studio"></span>
   <nav aria-label="Footer"><ul><li><a href="#diensten">Diensten</a></li><li><a href="#werk">Werk</a></li><li><a href="#traject">Traject</a></li><li><a href="#prijzen">Prijzen</a></li><li><a href="#offerte">Offerte aanvragen</a></li><li><a href="https://www.instagram.com/studionova.creative/">Instagram</a></li></ul></nav>
-  <div class="legal"><span>© <span id="yr"></span> Studio Nova, Creative Design Studio</span><span>Algemene voorwaarden, privacyverklaring en cookiebeleid volgen</span></div>
+  <div class="legal"><span>© <span id="yr"></span> Studio Nova, Creative Design Studio</span><span><a href="algemene-voorwaarden.html">Algemene voorwaarden</a> &nbsp; <a href="privacyverklaring.html">Privacyverklaring</a> &nbsp; <a href="cookiebeleid.html">Cookiebeleid</a></span></div>
  </div>
 </footer>
 
