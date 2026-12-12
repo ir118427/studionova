@@ -71,12 +71,12 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 @keyframes zoom{from{transform:scale(1.06)}to{transform:none}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,236,226,.55) 0%,rgba(246,236,226,.2) 34%,rgba(246,236,226,0) 48%)}
 .hero .wrap{position:relative;z-index:2;flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:96px;padding-bottom:40px}
-.hero h1{font-size:clamp(26px,2.6vw,44px);letter-spacing:.12em;text-transform:uppercase;line-height:1.12;max-width:12.5em;color:#33251E}
+.hero h1{font-size:clamp(32px,3vw,52px);font-weight:400;letter-spacing:-.005em;line-height:1.08;max-width:11em;color:#33251E}
 .hero h1 .l{display:block;opacity:0;transform:translateY(16px);animation:up 1s .4s cubic-bezier(.2,.7,.2,1) forwards}
-.hero h1 .l2{animation-delay:.7s;color:#70492F}
+.hero h1 .l2{animation-delay:.7s;font-style:italic;color:#70492F}
 @keyframes up{to{opacity:1;transform:none}}
 .hero .star{width:26px;height:26px;color:#70492F;margin-bottom:22px;opacity:0;animation:up 1s .2s forwards}
-.hero .sub{margin-top:22px;max-width:min(30em,34vw);color:#4A382D;font-size:17.5px;opacity:0;animation:up 1s 1s forwards}
+.hero .sub{margin-top:24px;max-width:min(27em,34vw);color:#4A382D;font-size:17px;line-height:1.7;opacity:0;animation:up 1s 1s forwards}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:up 1s 1.2s forwards}
 .hero .btn.fill{background:#70492F;border-color:#70492F;color:#F8F4EE}.hero .btn.fill:hover{background:#33251E;border-color:#33251E}
 .hero .btn.line{color:#70492F;border-color:#70492F;background:rgba(248,244,238,.4)}.hero .btn.line:hover{background:#70492F;color:#F8F4EE}
@@ -86,15 +86,14 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 @keyframes tick{to{transform:translateX(-50%)}}
 .band:hover div{animation-play-state:paused}
 @media(max-width:1000px){
-.hero{aspect-ratio:auto;min-height:0;background:#F3E7DC}
-.hero::after{display:none}
-.hero picture{position:relative;order:2;display:block;height:auto}
-.hero picture img{position:relative;height:auto;aspect-ratio:4/3;object-position:62% 100%}
-.hero .wrap{order:1;padding-top:118px;padding-bottom:34px}
-.hero .band{order:3}
-.hero h1{font-size:clamp(28px,5.4vw,44px)}.hero .sub{max-width:32em}
+.hero{aspect-ratio:auto;min-height:100svh}
+.hero picture img{object-position:64% 100%}
+.hero::after{background:linear-gradient(180deg,rgba(246,236,226,.88) 0%,rgba(246,236,226,.7) 40%,rgba(246,236,226,0) 62%)}
+.hero .wrap{justify-content:flex-start;padding-top:124px}
+.hero .sub{max-width:30em}
+.hero h1{font-size:clamp(34px,5.4vw,50px)}
 }
-@media(max-width:700px){.hero .wrap{padding-top:104px}.hero .sub{font-size:16px}.hero .acts{width:100%;flex-direction:column}.hero .acts .btn{white-space:nowrap}.hero picture img{aspect-ratio:1/1}}
+@media(max-width:700px){.hero .wrap{padding-top:108px}.hero h1{font-size:clamp(34px,9.5vw,44px)}.hero .sub{font-size:16px}.hero .acts{width:100%;flex-direction:column;max-width:330px}.hero .btn.line{background:rgba(248,244,238,.85)}}
 </style>
 <header class="hero" id="top">
  <picture>
