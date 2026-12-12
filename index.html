@@ -27,12 +27,12 @@ h2::before{content:"";display:block;width:34px;height:34px;margin-bottom:18px;bo
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight:500}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font:400 15px var(--sans);letter-spacing:.02em;text-decoration:none;border:1px solid var(--brons);cursor:pointer;transition:background .3s,color .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:50px;padding:0 28px;border-radius:999px;font:400 15px var(--sans);letter-spacing:.02em;text-decoration:none;border:1px solid var(--brons);cursor:pointer;transition:background .3s,color .3s}
 .btn.fill{background:var(--brons);color:var(--creme)}.btn.fill:hover{background:var(--ink)}
 .btn.line{color:var(--brons);background:transparent}.btn.line:hover{background:var(--brons);color:var(--creme)}
 :focus-visible{outline:2px solid var(--poederdiep);outline-offset:3px}
 .ai{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--paper);background:rgba(46,33,27,.5);padding:4px 12px;border-radius:999px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1 .l,.hero .sub,.hero .acts,.hero .star{opacity:1!important;transform:none!important}.hero picture img{filter:none!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1 .l,.hero .sub,.hero .acts,.hero .star{opacity:1!important;transform:none!important}.hero picture img{transform:none!important}}
 </style>
 </head>
 <body>
@@ -60,41 +60,49 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 </nav>
 
 <style>
-.nav .bar{background:rgba(36,25,19,.45);border-color:rgba(243,235,226,.18)}
-.nav ul a{color:#EDE3D8}.nav ul a:hover{color:#fff}
-.nav.light .bar{background:light-dark(rgba(248,244,238,.8),rgba(28,21,18,.8));border-color:var(--line)}
-.nav.light ul a{color:var(--soft)}.nav.light ul a:hover{color:var(--brons)}
-.menu-btn{color:#F3EBE2}.nav.light .menu-btn{color:var(--ink)}
-.nav:not(.light) .btn.fill{background:#D9B394;border-color:#D9B394;color:#241913}
-.hero{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;background:#241913;color:#F3EBE2;overflow:hidden}
+.nav .bar{background:rgba(248,244,238,.55);border-color:rgba(112,73,47,.18)}
+.nav ul a{color:#5A4436}.nav ul a:hover{color:#70492F}
+.nav.light .bar{background:light-dark(rgba(248,244,238,.82),rgba(28,21,18,.82));border-color:var(--line)}
+.nav.light ul a{color:var(--soft)}
+.menu-btn{color:#33251E}.nav.light .menu-btn{color:var(--ink)}
+.hero{position:relative;min-height:0;aspect-ratio:1916/821;display:flex;flex-direction:column;background:#EBDDD0;color:#33251E;overflow:hidden}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
-.hero picture img{object-fit:cover;object-position:50% 22%;animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes zoom{from{transform:scale(1.08);filter:brightness(.6)}to{transform:none;filter:none}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,19,15,.55) 0%,rgba(28,19,15,.15) 30%,rgba(28,19,15,.5) 50%,rgba(28,19,15,.9) 100%)}
-.hero .wrap{position:relative;z-index:2;margin-top:auto;width:100%;padding-bottom:clamp(36px,6vh,70px);text-align:center;display:flex;flex-direction:column;align-items:center}
-.hero h1{font-size:clamp(28px,4.2vw,60px);letter-spacing:.14em;text-transform:uppercase;line-height:1.1;max-width:18em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.hero h1 .l{display:block;opacity:0;transform:translateY(16px);animation:up 1s .5s cubic-bezier(.2,.7,.2,1) forwards}
-.hero h1 .l2{animation-delay:.8s}
+.hero picture img{object-fit:cover;object-position:100% 60%;animation:zoom 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,236,226,.55) 0%,rgba(246,236,226,.2) 34%,rgba(246,236,226,0) 48%)}
+.hero .wrap{position:relative;z-index:2;flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:96px;padding-bottom:40px}
+.hero h1{font-size:clamp(26px,2.6vw,44px);letter-spacing:.12em;text-transform:uppercase;line-height:1.12;max-width:12.5em;color:#33251E}
+.hero h1 .l{display:block;opacity:0;transform:translateY(16px);animation:up 1s .4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .l2{animation-delay:.7s;color:#70492F}
 @keyframes up{to{opacity:1;transform:none}}
-.hero .star{width:26px;height:26px;color:#EDD5CF;margin-bottom:20px;opacity:0;animation:up 1s .3s forwards}
-.hero .sub{margin-top:22px;max-width:34em;color:#EDE3D8;font-size:17.5px;opacity:0;animation:up 1s 1.1s forwards}
-.hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;opacity:0;animation:up 1s 1.3s forwards}
-.hero .btn.fill{background:#D9B394;border-color:#D9B394;color:#241913}.hero .btn.fill:hover{background:#F3EBE2;border-color:#F3EBE2}
-.hero .btn.line{color:#F3EBE2;border-color:rgba(243,235,226,.6);backdrop-filter:blur(6px)}.hero .btn.line:hover{background:#F3EBE2;color:#241913}
-.hero .ai{left:auto;right:16px;bottom:auto;top:96px;transform:none;z-index:2;font-size:11px}
-.band{position:relative;z-index:2;border-top:1px solid rgba(217,179,148,.25);background:rgba(20,14,11,.55);overflow:hidden;white-space:nowrap;padding:16px 0}
+.hero .star{width:26px;height:26px;color:#70492F;margin-bottom:22px;opacity:0;animation:up 1s .2s forwards}
+.hero .sub{margin-top:22px;max-width:min(30em,34vw);color:#4A382D;font-size:17.5px;opacity:0;animation:up 1s 1s forwards}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:up 1s 1.2s forwards}
+.hero .btn.fill{background:#70492F;border-color:#70492F;color:#F8F4EE}.hero .btn.fill:hover{background:#33251E;border-color:#33251E}
+.hero .btn.line{color:#70492F;border-color:#70492F;background:rgba(248,244,238,.4)}.hero .btn.line:hover{background:#70492F;color:#F8F4EE}
+.band{position:relative;z-index:2;background:#2E211B;overflow:hidden;white-space:nowrap;padding:16px 0}
 .band div{display:inline-flex;gap:34px;padding-right:34px;animation:tick 40s linear infinite;font:italic 400 clamp(18px,2vw,24px) var(--serif);color:#E9D3C4}
 .band span{display:inline-flex;align-items:center;gap:34px}.band span::after{content:"";width:10px;height:10px;background:#D9B394;clip-path:path("M5 0c.2 2.6 2.4 4.8 5 5-2.6.2-4.8 2.4-5 5-.2-2.6-2.4-4.8-5-5 2.6-.2 4.8-2.4 5-5z")}
 @keyframes tick{to{transform:translateX(-50%)}}
 .band:hover div{animation-play-state:paused}
-@media(max-width:700px){.hero{min-height:100svh}.hero picture img{object-position:50% 15%}.hero .sub{font-size:16px}.hero .acts{flex-direction:column;width:100%;max-width:320px}.hero .ai{top:84px}}
+@media(max-width:1000px){
+.hero{aspect-ratio:auto;min-height:0;background:#F3E7DC}
+.hero::after{display:none}
+.hero picture{position:relative;order:2;display:block;height:auto}
+.hero picture img{position:relative;height:auto;aspect-ratio:4/3;object-position:62% 100%}
+.hero .wrap{order:1;padding-top:118px;padding-bottom:34px}
+.hero .band{order:3}
+.hero h1{font-size:clamp(28px,5.4vw,44px)}.hero .sub{max-width:32em}
+}
+@media(max-width:700px){.hero .wrap{padding-top:104px}.hero .sub{font-size:16px}.hero .acts{width:100%;flex-direction:column}.hero .acts .btn{white-space:nowrap}.hero picture img{aspect-ratio:1/1}}
 </style>
 <header class="hero" id="top">
  <picture>
-  <source media="(max-width:700px)" srcset="assets/avatar-staand.jpg">
-  <img src="assets/hero-breed.jpg" alt="De Studio Nova-avatar in de studio: aan het bureau met laptop, staand met laptop onder de arm en in een fauteuil" fetchpriority="high">
+  <source media="(max-width:700px)" type="image/webp" srcset="assets/hero-werkplek-mobiel.webp">
+  <source media="(max-width:700px)" srcset="assets/hero-werkplek-mobiel.jpg">
+  <source type="image/webp" srcset="assets/hero-werkplek.webp">
+  <img src="assets/hero-werkplek.jpg" alt="Lichte studio van Studio Nova met een walnoten bureau, laptop, bordeaux bloemen en zacht zonlicht op de muur" fetchpriority="high">
  </picture>
- <span class="ai">AI-avatar van Studio Nova</span>
  <div class="wrap">
   <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 7.2 4.8 11.4 12 12-7.2.6-11.4 4.8-12 12-.6-7.2-4.8-11.4-12-12C7.2 11.4 11.4 7.2 12 0z"/></svg>
   <h1><span class="l">Websites en merken</span><span class="l l2">met de zorg van een atelier</span></h1>
@@ -103,6 +111,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
  </div>
  <div class="band" aria-label="Diensten"><div id="band"></div></div>
 </header>
+
 
 
 
