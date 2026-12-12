@@ -13,15 +13,17 @@
 /* Studio Nova: het atelier. Bogen, kleurstalen en de ster uit het logo; koppen in brede Playfair-kapitalen. */
 :root{color-scheme:light dark;
 --creme:light-dark(#F8F4EE,#1C1512);--zand:light-dark(#E8D8C7,#2A201B);--taupe:#C9B6A3;
---ink:light-dark(#33251E,#F3EBE2);--soft:light-dark(#6B5547,#CDBDAE);
+--ink:light-dark(#33251E,#F3EBE2);--soft:light-dark(#5A4436,#D6C7B9);
 --brons:light-dark(#70492F,#D9B394);--poeder:light-dark(#EDD5CF,#4A3532);--poederdiep:light-dark(#A86F64,#EBC2B7);
 --line:light-dark(rgba(112,73,47,.22),rgba(243,235,226,.16));--espresso:#2E211B;--paper:#F8F4EE;
 --serif:"Playfair Display",Georgia,serif;--sans:Montserrat,"Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--creme);color:var(--ink);font:300 16.5px/1.7 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--creme);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}
 h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;letter-spacing:.12em}
+h2::before{content:"";display:block;width:34px;height:34px;margin-bottom:18px;border:1px solid var(--brons);border-radius:50%;background:radial-gradient(circle at 50% 0,var(--poederdiep) 0 3px,transparent 4px);opacity:.85}
+.hero h2::before{display:none}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight:500}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
@@ -30,7 +32,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 .btn.line{color:var(--brons);background:transparent}.btn.line:hover{background:var(--brons);color:var(--creme)}
 :focus-visible{outline:2px solid var(--poederdiep);outline-offset:3px}
 .ai{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--paper);background:rgba(46,33,27,.5);padding:4px 12px;border-radius:999px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero h1 .l,.hero .sub,.hero .acts,.seal{opacity:1!important;transform:none!important}.ringsvg circle{stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
@@ -38,7 +40,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 <style>
 .nav{position:fixed;inset:14px 0 auto;z-index:50;padding:0 14px}
 .nav .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:8px 8px 8px 12px;border-radius:999px;background:light-dark(rgba(248,244,238,.7),rgba(28,21,18,.72));backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
-.nav-logo{display:flex;align-items:center;height:46px;padding:2px 14px;border-radius:999px;background:var(--paper)}
+.nav-logo{display:flex;align-items:center;height:48px;padding:3px 22px;border-radius:999px;background:var(--paper)}
 .nav-logo img{height:38px;width:auto}
 .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px}
 .nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}.nav ul a:hover{color:var(--brons)}
@@ -63,7 +65,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 .nav.light .bar{background:light-dark(rgba(248,244,238,.78),rgba(28,21,18,.78));border-color:var(--line)}
 .nav.light ul a{color:var(--soft)}.nav.light ul a:hover{color:var(--brons)}
 .menu-btn{color:#F3EBE2}.nav:not(.light) .btn.fill{background:#D9B394;border-color:#D9B394;color:#241913}.nav.light .menu-btn{color:var(--ink)}
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 80% at 50% 38%,#3A2A21 0%,#241913 55%,#1B130F 100%);color:#F3EBE2;padding:118px 0 0;overflow:hidden;text-align:center}
+.hero{position:relative;min-height:min(100svh,960px);display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 80% at 50% 38%,#3A2A21 0%,#241913 55%,#1B130F 100%);color:#F3EBE2;padding:118px 0 0;overflow:hidden;text-align:center}
 .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
 .hero h1{font-size:clamp(26px,3.5vw,50px);letter-spacing:.14em;text-transform:uppercase;line-height:1.12;max-width:22em}
@@ -78,14 +80,14 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 .turn{position:absolute;inset:0;animation:turn linear both;animation-timeline:scroll(root);animation-range:0 120vh}
 @keyframes turn{to{transform:rotate(70deg)}}
 .dot{position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#EDD5CF;box-shadow:0 0 18px 4px rgba(237,213,207,.55)}
-.archwrap{position:relative;width:52%;aspect-ratio:3/4}
-.arch{position:absolute;inset:0;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.8);animation:open 1.5s .7s cubic-bezier(.2,.7,.2,1) both}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 6%}
-@keyframes open{from{clip-path:inset(100% 0 0 0 round 999px 999px 20px 20px)}to{clip-path:inset(0 0 0 0 round 999px 999px 20px 20px)}}
-.seal{position:absolute;right:-16%;top:6%;width:34%;aspect-ratio:1;border-radius:50%;background:#F8F4EE;display:grid;place-items:center;box-shadow:0 16px 30px -14px rgba(0,0,0,.6);animation:spin 2.2s 1.4s cubic-bezier(.2,.7,.2,1) both;z-index:2}
+.archwrap{position:relative;width:72%;aspect-ratio:1}
+.arch{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.8);animation:open 1.5s .7s cubic-bezier(.2,.7,.2,1) both}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.02)}
+@keyframes open{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(50% at 50% 50%)}}
+.seal{position:absolute;right:-2%;top:2%;width:26%;aspect-ratio:1;border-radius:50%;background:#F8F4EE;display:grid;place-items:center;box-shadow:0 16px 30px -14px rgba(0,0,0,.6);animation:spin 2.2s 1.4s cubic-bezier(.2,.7,.2,1) both;z-index:2}
 .seal svg{width:80%;height:80%;color:#70492F;transition:transform .3s ease-out}
 @keyframes spin{from{transform:rotate(-140deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
-.hero .ai{bottom:10px;font-size:11px}
+.hero .ai{bottom:12%;font-size:11px}
 .hero .sub{max-width:34em;color:#D8C9BB;font-size:17px;opacity:0;animation:up 1s 1.4s forwards}
 .hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 40px;opacity:0;animation:up 1s 1.6s forwards}
 .hero .btn.fill{background:#D9B394;border-color:#D9B394;color:#241913}.hero .btn.fill:hover{background:#F3EBE2;border-color:#F3EBE2}
@@ -134,11 +136,11 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 .svc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:50px}
 .svc .top p{max-width:28em;color:var(--soft)}
 .rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
-.row .chip{width:56px;height:72px;border-radius:999px 999px 8px 8px}
+.row{display:grid;grid-template-columns:72px minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.row .chip{width:44px;height:56px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(112,73,47,.15)}
 .row h3{font-size:clamp(24px,2.8vw,34px)}
 .row p{color:var(--soft);max-width:34em}
-@media(max-width:760px){.row{grid-template-columns:44px minmax(0,1fr);gap:8px 18px}.row .chip{width:40px;height:52px;grid-row:span 2}.row p{grid-column:2}}
+@media(max-width:760px){.row{grid-template-columns:44px minmax(0,1fr);gap:8px 18px}.row .chip{width:40px;height:52px;grid-row:span 2;align-self:center}.row p{grid-column:2}}
 </style>
 <section class="svc" id="diensten">
  <div class="wrap">
@@ -170,7 +172,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
  <div class="wrap">
   <div class="top"><h2>Werk</h2><p>Gelanceerd klantwerk, live en in gebruik. Concepten en inspiratieontwerpen staan op Instagram en zijn daar altijd als concept gemarkeerd.</p></div>
   <div class="cases" id="cases"></div>
-  <p class="note">De telefoonschermen zijn een voorlopige weergave; ze worden vervangen door schermafbeeldingen van de live websites.</p>
+  
  </div>
 </section>
 
@@ -178,12 +180,12 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 .flow{padding:clamp(80px,10vw,130px) 0}
 .flow .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:56px}
 .flow .top p{color:var(--soft);max-width:30em}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;position:relative;counter-reset:s}
-.steps::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;position:relative;counter-reset:s}
 .steps li{position:relative;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--creme);border:1px solid var(--brons);color:var(--brons);font:400 14px var(--serif);margin-bottom:18px;position:relative}
-.steps h3{font-size:19px;margin-bottom:8px}.steps p{font-size:14.5px;color:var(--soft)}
-@media(max-width:900px){.flow .top{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:26px}.steps::before{left:15px;right:auto;top:0;bottom:0;width:1px;height:auto}.steps li{padding-left:54px}.steps li::before{position:absolute;left:0;top:0;margin:0}}
+.steps li{border-top:1px solid var(--line);padding-top:24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--brons);color:var(--brons);font:400 24px var(--serif);margin-bottom:20px}
+.steps h3{font-size:24px;margin-bottom:10px}.steps p{color:var(--soft)}
+@media(max-width:900px){.flow .top{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:30px}.steps li{padding-left:74px;position:relative}.steps li::before{position:absolute;left:0;top:22px;margin:0}}
 </style>
 <section class="flow" id="traject">
  <div class="wrap">
@@ -196,12 +198,13 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 .price{background:var(--poeder);padding:clamp(80px,10vw,130px) 0}
 .price .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:start}
 .price .lead{margin-top:20px;color:var(--soft);max-width:28em}
-.card{background:var(--paper);color:#33251E;border-radius:999px 999px 24px 24px;padding:70px clamp(22px,4vw,48px) 30px;position:relative}
+.card{background:var(--paper);color:#33251E;border:1px solid rgba(112,73,47,.35);box-shadow:0 30px 60px -36px rgba(46,33,27,.45);border-radius:20px;padding:56px clamp(22px,4vw,48px) 30px;position:relative}
 .card::before{content:"";position:absolute;left:50%;top:26px;width:18px;height:18px;transform:translateX(-50%);background:#70492F;clip-path:path("M9 0c.4 4.6 4 8.2 9 9-5 .8-8.6 4.4-9 9-.4-4.6-4-8.2-9-9 5-.8 8.6-4.4 9-9z")}
 .card ul{list-style:none;margin:0;padding:0}
 .card li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px dashed rgba(112,73,47,.3)}
 .card li span{display:flex;flex-direction:column}.card small{color:#6B5547;font-size:13px}
 .card li b{font-family:var(--serif);font-weight:400;font-size:22px;color:#70492F;white-space:nowrap}
+.card li b.q{font:400 14px var(--sans);color:#5A4436}
 .card .kor{margin-top:18px;font-size:13.5px;color:#6B5547;text-align:center}
 @media(max-width:860px){.price .wrap{grid-template-columns:1fr}}
 </style>
@@ -215,7 +218,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}b,strong{font-weight
 <style>
 .about{padding:clamp(80px,10vw,130px) 0}
 .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center}
-.about figure{margin:0;position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;max-width:440px}
+.about figure{margin:0;position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;max-width:440px}
 .about figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .about p{color:var(--soft);margin-top:18px;max-width:34em}
 .about ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
@@ -296,7 +299,7 @@ footer nav a{text-decoration:none;color:var(--soft)}footer nav a:hover{color:var
  <div class="wrap">
   <span class="logo"><img src="assets/studio-nova-logo.svg" alt="Studio Nova — Creative Design Studio"></span>
   <nav aria-label="Footer"><ul><li><a href="#diensten">Diensten</a></li><li><a href="#werk">Werk</a></li><li><a href="#traject">Traject</a></li><li><a href="#prijzen">Prijzen</a></li><li><a href="#offerte">Offerte aanvragen</a></li><li><a href="https://www.instagram.com/studionova.creative/">Instagram</a></li></ul></nav>
-  <div class="legal"><span>© <span id="yr"></span> Studio Nova, Creative Design Studio</span><span>Algemene voorwaarden, privacyverklaring en cookiebeleid volgen</span><span>KVK-nummer: nog in te vullen</span></div>
+  <div class="legal"><span>© <span id="yr"></span> Studio Nova, Creative Design Studio</span><span>Algemene voorwaarden, privacyverklaring en cookiebeleid volgen</span></div>
  </div>
 </footer>
 
@@ -341,7 +344,7 @@ const prices=[
  ['Online boekingssysteem','Inclusief bevestigingsmail','€ 395'],
  ['Hosting en onderhoud','SSL, back-ups en kleine aanpassingen, per maand','€ 25'],
  ['Logo, huisstijl en uitnodigingen','Prijs op maat','Op offerte']];
-document.getElementById('plist').innerHTML=prices.map(([a,b,c])=>`<li><span>${a}<small>${b}</small></span><b>${c}</b></li>`).join('');
+document.getElementById('plist').innerHTML=prices.map(([a,b,c])=>`<li><span>${a}<small>${b}</small></span><b${c.startsWith('€')?'':' class="q"'}>${c}</b></li>`).join('');
 
 const s='<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M7 0c.3 3.6 3.1 6.4 7 7-3.9.6-6.7 3.4-7 7-.3-3.6-3.1-6.4-7-7 3.9-.6 6.7-3.4 7-7z"/></svg>';
 document.getElementById('vals').innerHTML=['Eén aanspreekpunt en korte lijnen','Geen standaardtemplate: elk ontwerp op maat','Afspraken over prijs, rondes en planning vooraf op papier'].map(v=>`<li>${s}<span>${v}</span></li>`).join('');
