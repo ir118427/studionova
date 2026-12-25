@@ -266,3 +266,5 @@ body:has(.hulpknop) .whatsknop{bottom:104px}
 .whatsknop:focus-visible{outline:3px solid #432A1B;outline-offset:3px}
 @media(max-width:860px){.whatsknop{right:17px;bottom:84px;width:56px;height:56px}body:has(.hulpknop) .whatsknop{bottom:156px}}
 @media print{.whatsknop{display:none}}
+.preview.actie{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:18px;row-gap:2px}
+.preview.actie[hidden]{display:none}
