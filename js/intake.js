@@ -135,7 +135,8 @@
       const j = r.ok ? await r.json() : null;
       if (!j || !j.ok) throw new Error('niet ontvangen');
       $('formVelden').hidden = true; $('bedankt').classList.add('toon');
-      if (window.toonPrijzen) window.toonPrijzen(g.diensten.map(n => PRIJSNAAM[n]).filter(Boolean));
+      const bericht = ['Hoi, ik heb net het intakeformulier ingevuld.', 'Naam: ' + g.voornaam + ' ' + g.achternaam, 'Bedrijf: ' + g.bedrijf, 'Ik wil: ' + g.diensten.join(', '), 'Kennismaken: ' + g.vorm];
+      $('waStuur').href = 'https://wa.me/31685733289?text=' + encodeURIComponent(bericht.join('\n'));
       try { sessionStorage.removeItem('sn-pakket'); sessionStorage.removeItem('sn-stijl'); } catch (e) {}
       naarBoven($('bedankt').querySelector('.dank'));
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
