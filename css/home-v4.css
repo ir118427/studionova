@@ -1,0 +1,282 @@
+/* Homepage versie 4: geanimeerde avatar en scrollscènes (25-12-2026) */
+.v4{--roze:#EBC9C0;--roze2:#F6E3DD;--creme:#FBF6F3;--goud:#C9A87A;--donker:#2A1910;--bruin:#432A1B;--rand:clamp(20px,4.6vw,76px);color:var(--bruin)}
+.v4 section{position:relative}
+.v4 h1,.v4 h2,.v4 h3{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:-.015em;margin:0;text-wrap:balance;text-transform:none;color:inherit}
+.v4 p{margin:0}
+.v4 .vast100{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.v4 .avatar{display:block;aspect-ratio:720/1000;pointer-events:none}
+.v4 .btn.licht{background:var(--creme);border-color:var(--creme);color:var(--bruin)}
+.v4 .tekstlink{color:inherit}
+body[data-pagina=home] header{margin-bottom:-82px}
+body[data-pagina=home] .preview{position:relative;z-index:61}
+
+/* opening */
+.opening{position:relative}
+.begin{position:sticky!important;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(180deg,#F6E3DD 0%,#EBC9C0 62%,#DDAFA3 100%)}
+.gloed{position:absolute;left:50%;bottom:-12%;width:min(980px,120vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,248,240,.95),rgba(255,240,228,.45) 48%,transparent)}
+.strook{position:absolute;top:13.5%;left:0;right:0}
+.rol{display:flex;gap:clamp(14px,2vw,30px);width:max-content;will-change:transform}
+.rol img{height:clamp(150px,29vh,290px);width:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:0 26px 50px -30px rgba(67,42,27,.7)}
+.begin .avatar{position:absolute;bottom:0;left:50%;height:min(82%,820px);transform:translateX(-50%);transform-origin:50% 100%}
+.begintekst{position:absolute;left:var(--rand);bottom:clamp(28px,7vh,72px);max-width:min(33vw,470px)}
+.v4 .begintekst h1{font-size:clamp(44px,5.3vw,84px);line-height:.98;margin-bottom:28px}
+.v4 .beginlead{position:absolute;right:var(--rand);bottom:clamp(28px,7vh,72px);width:min(24vw,310px);font-size:17px;line-height:1.6}
+
+/* vlak dat inkrimpt, feiten, sterdeur */
+.waarom{height:420vh;margin-top:0;z-index:2}
+.waarom .vast100{background:var(--donker);color:var(--creme);border-radius:28px 28px 0 0}
+.vlak{position:absolute;inset:0;background:linear-gradient(165deg,#E3B5A8,#F3D9D1 55%,#FBEFE6);color:var(--bruin);display:grid;place-items:center;will-change:clip-path}
+.vlaktekst{width:min(300px,74vw);text-align:center}
+.v4 .vlaktekst h2{font-size:clamp(36px,3.1vw,48px);line-height:1.04;margin-bottom:18px}
+.feiten{list-style:none;margin:0;padding:0}
+.feiten li{position:absolute;width:min(22vw,250px)}
+.feiten b{display:block;font:500 clamp(58px,7vw,112px)/.9 "Cormorant Garamond",serif;color:#EBCFA3;font-variant-numeric:lining-nums tabular-nums;margin-bottom:10px}
+.feiten span{display:block;line-height:1.5;color:#EBDCD2}
+.f1{left:var(--rand);top:18%}.f2{right:var(--rand);top:18%}.f3{left:var(--rand);bottom:14%}.f4{right:var(--rand);bottom:14%}
+.draden{position:absolute;inset:0;width:100%;height:100%}
+.draden path{fill:none;stroke:#C9A87A;stroke-width:1;vector-effect:non-scaling-stroke}
+.sterdeur{position:absolute;inset:0;background:var(--creme);clip-path:inset(50%)}
+
+/* ik */
+.ik{background:var(--creme);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,100px);align-items:center;padding:clamp(20px,5vh,60px) var(--rand) clamp(80px,16vh,170px)}
+.ikbeeld{position:relative;border-radius:28px;background:linear-gradient(180deg,#F3D9D1,#DDAFA3);overflow:hidden;aspect-ratio:5/6;max-height:78vh;width:100%}
+.ikbeeld .avatar{position:absolute;bottom:0;left:50%;height:94%;transform:translateX(-50%)}
+.v4 .iktekst h2{font-size:clamp(32px,3.7vw,58px);line-height:1.12}
+.iktekst p{margin:30px 0 20px;max-width:46ch;font-size:17px}
+.woorden span{opacity:.16}
+
+/* etalage */
+.etalage{height:800vh;background:var(--donker)}
+.etalage .vast100{background:radial-gradient(90% 60% at 50% 42%,#5B3A28,#2A1910 72%);color:var(--creme)}
+.v4 .etalage h2{position:absolute;left:var(--rand);top:clamp(84px,12vh,120px);font-size:clamp(26px,2.4vw,36px)}
+.ring{position:absolute;left:0;right:0;top:46%;height:0;perspective:1500px;transform-style:preserve-3d}
+.ring article{position:absolute;left:50%;top:0;width:min(52vw,820px,88vh);aspect-ratio:16/10;margin-left:calc(min(52vw,820px,88vh)/-2);margin-top:calc(min(52vw,820px,88vh)*-.3125);will-change:transform}
+.scherm{width:100%;height:100%;border-radius:14px;overflow:hidden;background:#fff}
+.scherm img{display:block;width:100%;height:auto}
+.scherm:not(.lang) img{height:100%;object-fit:cover}
+.ring .spiegel{position:absolute;left:0;top:calc(100% + 8px);transform:scaleY(-1);opacity:.34;-webkit-mask:linear-gradient(0deg,#000,transparent 42%);mask:linear-gradient(0deg,#000,transparent 42%)}
+.bijschrift{position:absolute;left:var(--rand);right:var(--rand);bottom:clamp(24px,5vh,52px);display:grid;grid-template-columns:1fr minmax(0,380px) auto;gap:32px;align-items:end}
+.v4 .bijschrift h3{font-size:clamp(34px,4vw,62px);line-height:1}
+.bijschrift p{color:#EBDCD2}
+
+/* bedankje */
+.dank{background:var(--donker);color:var(--creme);padding:clamp(70px,14vh,150px) var(--rand);text-align:center}
+.dank figure,.dank blockquote{margin:0}
+.dank blockquote p{font:500 clamp(30px,3.6vw,54px)/1.16 "Cormorant Garamond",serif;max-width:22em;margin:0 auto 34px;text-wrap:balance}
+.dank img{height:52px;width:auto;margin:auto;filter:brightness(0) invert(1) sepia(.35)}
+
+/* aanbod */
+.aanbod{height:460vh;background:var(--roze2)}
+.aanbod .vast100{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center;padding:80px var(--rand) 40px;background:linear-gradient(120deg,#FBF1EC,#F0D4CB);border-radius:28px 28px 0 0}
+.v4 .aanbodlijst h2{font-size:clamp(24px,2.1vw,32px);margin-bottom:clamp(20px,5vh,56px)}
+.diensten{display:grid}
+.diensten article{grid-area:1/1;opacity:0;pointer-events:none}
+.diensten article:first-child{opacity:1;pointer-events:auto}
+.v4 .diensten h3{font-size:clamp(42px,5vw,80px);line-height:1;margin-bottom:20px}
+.diensten p{max-width:42ch;font-size:17px}
+.v4 .diensten .prijs{font:500 clamp(34px,3vw,46px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;margin:24px 0;color:#805428}
+.aanbod .klein{font-size:14px;margin-top:22px;color:#5F4C3D}
+.aanbodbeeld{position:relative;height:min(74vh,720px);border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(67,42,27,.6)}
+.aanbodbeeld img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aanbodbeeld img:not(:first-child){clip-path:inset(100% 0 0 0)}
+
+/* ballen */
+.spel{height:100vh;height:100svh;min-height:600px;background:var(--creme);overflow:hidden;border-radius:28px 28px 0 0;margin-top:-28px;z-index:2}
+.speltekst{position:absolute;left:var(--rand);right:var(--rand);top:clamp(80px,13vh,130px);display:flex;justify-content:space-between;align-items:end;gap:30px;pointer-events:none}
+.v4 .spel h2{font-size:clamp(38px,4.6vw,72px);line-height:1.02;max-width:12em}
+.ballen{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.ballen li{position:absolute;left:0;top:0;display:grid;place-items:center;text-align:center;border-radius:50%;line-height:1.1;font-weight:500;padding:6px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;will-change:transform}
+.ballen li.vast{cursor:grabbing}
+.ballen [data-k=d]{background:radial-gradient(circle at 34% 26%,#7A5138,#3B2316 62%);color:#FBF6F3}
+.ballen [data-k=r]{background:radial-gradient(circle at 34% 26%,#FBE9E3,#E3B5A8 70%);color:#432A1B}
+.ballen [data-k=g]{background:radial-gradient(circle at 34% 26%,#F3E2C3,#C9A87A 72%);color:#33200F}
+
+/* wijzer */
+.klok{height:420vh;z-index:3}
+.klok .vast100{background:linear-gradient(160deg,#E9C1B5,#F6E3DD);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,90px);padding:70px var(--rand) 30px;border-radius:28px 28px 0 0}
+.wijzer{position:relative;width:min(100%,64vh);aspect-ratio:1;margin:auto}
+.wijzer svg{width:100%;height:100%;overflow:visible}
+.wijzer circle{fill:none;stroke-width:1.5;stroke:rgba(67,42,27,.25)}
+.wijzer .loop{stroke:#805428;stroke-width:4;stroke-linecap:round;stroke-dasharray:0 100;transform:rotate(-90deg);transform-origin:center}
+.wijzer .punten circle{fill:#F1D3CA;stroke:#805428}
+.wijzer .nova{fill:#432A1B}
+.wijzer b{position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(110px,24vh,240px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.v4 .stappen h2{font-size:clamp(24px,2.1vw,32px);margin-bottom:clamp(20px,5vh,50px)}
+.stappen ol{list-style:none;margin:0;padding:0;display:grid}
+.stappen li{grid-area:1/1;opacity:0}
+.stappen li:first-child{opacity:1}
+.v4 .stappen h3{font-size:clamp(40px,4.6vw,72px);line-height:1.02;margin-bottom:20px}
+.stappen p{font-size:18px;max-width:38ch}
+
+/* einde */
+.einde{min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#F6E3DD,#DDAFA3);display:grid;grid-template-columns:7fr 5fr;align-items:end;gap:30px;padding:120px var(--rand) 0;overflow:hidden;overflow:clip}
+.einde .gloed{left:72%}
+.eindetekst{position:relative;align-self:center;padding-bottom:80px}
+.v4 .eindetekst h2{font-size:clamp(56px,8vw,132px);line-height:.94;margin-bottom:28px}
+.eindetekst p{font-size:18px;max-width:44ch;margin-bottom:32px}
+.einde .acties{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:flex-start;margin:0}
+.einde .avatar{position:relative;width:auto;height:min(80vh,800px);justify-self:center}
+
+@media(max-width:900px){
+  .begin{min-height:600px}
+  .strook{top:82px}.rol img{height:132px}
+  .begin .avatar{height:60%;bottom:27%}
+  .begin::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(0deg,#DDAFA3 54%,rgba(221,175,163,0))}
+  .begintekst{z-index:2;left:var(--rand);right:var(--rand);bottom:102px;max-width:none}
+  .v4 .begintekst h1{font-size:clamp(38px,11vw,60px);margin:0}
+  .begintekst .btn{display:none}
+  .v4 .beginlead{display:none}
+  .feiten li{width:40vw}.feiten span{font-size:14px;line-height:1.4}
+  .f1,.f2{top:12%}.f3,.f4{bottom:13%}.f2,.f4{text-align:right}.draden{display:none}
+  .v4 .vlaktekst{width:min(230px,60vw)}.v4 .vlaktekst h2{font-size:32px}.vlaktekst p{font-size:15px;line-height:1.5}
+  .ik{grid-template-columns:minmax(0,1fr)}.ikbeeld{max-height:60vh;aspect-ratio:1}
+  .ring{top:42%}.ring article{width:78vw;margin-left:-39vw;margin-top:-24.4vw}
+  .bijschrift{grid-template-columns:minmax(0,1fr);gap:14px;bottom:88px;justify-items:start}
+  .aanbod .vast100{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:22px;padding:76px var(--rand) 88px}
+  .aanbodbeeld{height:100%;min-height:0;order:2}
+  .v4 .aanbodlijst h2{margin-bottom:14px}.v4 .diensten h3{margin-bottom:10px}.v4 .diensten .prijs{margin:12px 0}.diensten p{font-size:16px;line-height:1.5}.aanbod .klein{margin-top:12px}
+  .speltekst{display:block}.speltekst .hint{margin-top:12px}
+  .klok .vast100{grid-template-columns:minmax(0,1fr);align-content:center;padding-bottom:88px}
+  .wijzer{width:min(76vw,40vh)}.wijzer b{font-size:clamp(90px,17vh,150px)}
+  .einde{grid-template-columns:minmax(0,1fr);padding-top:90px}.eindetekst{padding-bottom:0}.einde .avatar{height:58vh}.einde .gloed{left:50%}
+}
+/* rustige versie: alles gewoon onder elkaar */
+.rustig .waarom,.rustig .etalage,.rustig .aanbod,.rustig .klok{height:auto}
+.rustig .begin,.rustig .v4 .vast100{position:relative!important}
+.rustig .v4 .vast100{height:auto;overflow:visible}
+.rustig .waarom .vast100{padding:80px var(--rand);display:grid;gap:50px}
+.rustig .feiten{order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px}
+.rustig .feiten li{position:static;width:auto;text-align:left}
+.rustig .vlak{position:relative;padding:60px 20px;border-radius:28px}
+.rustig .draden,.rustig .sterdeur,.rustig .bijschrift{display:none}
+.rustig .woorden span{opacity:1}
+.rustig .ik{padding-top:80px}
+.rustig .v4 .etalage h2{position:static;margin-bottom:30px}.rustig .etalage .vast100{padding:80px var(--rand)}
+.rustig .ring{position:static;height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px}
+.rustig .ring article{position:static;width:auto;margin:0;aspect-ratio:auto}
+.rustig .scherm{aspect-ratio:16/10;height:auto}
+.rustig .diensten,.rustig .stappen ol{gap:44px}
+.rustig .diensten article,.rustig .stappen li{grid-area:auto;opacity:1;pointer-events:auto}
+.rustig .aanbodbeeld{position:sticky;top:90px}
+.rustig .spel{height:auto;min-height:0;padding:90px var(--rand)}
+.rustig .speltekst{position:static}.rustig .hint{display:none}
+.rustig .ballen{position:static;display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.rustig .ballen li{position:static;border-radius:99px;padding:14px 22px;cursor:default}
+.rustig .wijzer{display:none}.rustig .klok .vast100{grid-template-columns:minmax(0,1fr)}
+
+/* tekst en knop per project: onzichtbaar bij de draaiende etalage (daar staat het bijschrift), gewoon leesbaar in de rustige versie */
+.los{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rustig .los{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;padding-top:16px}
+.v4 .los h3{font-size:28px;margin-bottom:8px}.los p{color:#EBDCD2;margin-bottom:16px!important}
+.bijschrift .focus{outline:3px solid #F3D9D1;outline-offset:4px}
+.kort{display:none}
+.v4 .btn:not(.licht){background:#FBF6F3;border:1.5px solid #805428;color:#432A1B}
+.v4 .btn:not(.licht):hover{background:#432A1B;color:#FBF6F3}
+.v4 .begin :focus-visible,.v4 .aanbod :focus-visible,.v4 .einde :focus-visible,.v4 .ik :focus-visible{outline:3px solid #432A1B;outline-offset:4px}
+body[data-pagina=home] .mobielcta{border:1.5px solid #805428}
+@media(max-width:900px){.kort{display:block;margin-top:10px!important;font-size:16px;line-height:1.35}}
+@media(max-width:900px) and (max-height:739px){
+  .f1,.f2{top:11%}.f3,.f4{bottom:15%}.feiten b{font-size:44px;margin-bottom:6px}
+  .v4 .vlaktekst h2{font-size:27px;margin-bottom:10px}.vlaktekst p{font-size:14px;line-height:1.4}
+}
+.rustig .strook{top:100px}
+
+/* kantelen op de telefoon */
+.kantelknop{display:inline-block;margin-top:14px;padding:11px 18px;min-height:44px;border:1.5px solid #805428;border-radius:99px;background:rgba(251,246,243,.72);color:#432A1B;font:500 15px/1.3 Jost,Arial,sans-serif;cursor:pointer}
+.kantelknop[hidden]{display:none}
+
+/* ---- compacte versie: telefoon staand en liggend, kleine tablet ---- */
+@media(max-width:900px),(max-height:499px){
+  .waarom{height:230vh}
+  .etalage{height:390vh}
+  .ik{gap:26px;padding-top:12px;padding-bottom:56px}
+  .iktekst p{margin:18px 0 14px;font-size:16px}
+  .dank{padding:44px var(--rand)}.dank blockquote p{font-size:clamp(25px,6.4vw,36px);margin-bottom:22px}.dank img{height:38px}
+  .aanbod,.klok{height:auto!important}
+  .aanbod .vast100,.klok .vast100{position:relative;height:auto;overflow:visible;display:block}
+  .aanbod .vast100{padding:44px var(--rand) 72px}
+  .aanbodbeeld,.wijzer{display:none}
+  .v4 .aanbodlijst h2,.v4 .stappen h2{font-size:32px;margin-bottom:20px}
+  .diensten{gap:12px}
+  .diensten article{grid-area:auto;opacity:1!important;transform:none!important;pointer-events:auto!important;position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:10px 16px 10px 10px;border-radius:20px;background:rgba(251,246,243,.75)}
+  .diensten article::before{content:"";grid-row:1/3;width:84px;height:92px;border-radius:13px;background:center/cover}
+  .diensten article:nth-child(1)::before{background-image:url(../img/dienst-logo.webp)}
+  .diensten article:nth-child(2)::before{background-image:url(../img/v4/dienst-website.webp)}
+  .diensten article:nth-child(3)::before{background-image:url(../img/v4/dienst-branding.webp)}
+  .diensten article:nth-child(4)::before{background-image:url(../img/dienst-instagram.webp)}
+  .v4 .diensten h3{font-size:23px;line-height:1.1;margin:0;align-self:end}
+  .v4 .diensten .prijs{font-size:24px;margin:0;grid-column:3;grid-row:1;align-self:end}
+  .diensten p:not(.prijs){grid-column:2/4;grid-row:2;align-self:start;margin-top:4px;font-size:14.5px;line-height:1.38;max-width:none}
+  .v4 .diensten .btn{position:absolute;inset:0;padding:0;border:0;border-radius:20px;background:none!important;box-shadow:none;font-size:0;min-height:0}
+  .aanbod .klein{margin-top:14px}
+  .spel{height:66vh;height:66svh;min-height:500px}.speltekst{top:40px}.v4 .spel h2{font-size:34px}.speltekst .hint{margin-top:8px}
+  .klok .vast100{padding:44px var(--rand) 48px}
+  .stappen ol{gap:18px;counter-reset:stap}
+  .stappen li{grid-area:auto;opacity:1!important;transform:none!important;counter-increment:stap;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px}
+  .stappen li::before{content:counter(stap);grid-row:1/3;font:500 46px/.9 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;color:#805428}
+  .v4 .stappen h3{font-size:25px;margin-bottom:4px}.stappen p{font-size:15.5px;line-height:1.42;max-width:none}
+  .einde{min-height:0;gap:20px;padding-top:52px}.v4 .eindetekst h2{font-size:clamp(42px,12vw,64px);margin-bottom:14px}.eindetekst p{font-size:16px;margin-bottom:20px}
+  .einde .avatar{height:min(46vh,460px)}
+  body[data-pagina=home]{padding-bottom:0}
+  body[data-pagina=home] footer{padding:34px 20px 92px}
+  body[data-pagina=home] .voet{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+  body[data-pagina=home] .voet>div:first-child{grid-column:1/-1;display:flex;align-items:center;gap:18px}
+  body[data-pagina=home] .voet img{height:60px;width:auto;flex:none;margin:0}
+  body[data-pagina=home] .voet a{display:inline-block;padding:3px 0}
+}
+/* kleine tablet staand */
+@media(min-width:600px) and (max-width:900px) and (min-height:500px){.diensten{grid-template-columns:1fr 1fr}.stappen ol{grid-template-columns:1fr 1fr;gap:26px}}
+/* telefoon op zijn zij */
+@media(max-height:499px){
+  .begin{min-height:0}.strook{display:none}
+  .begin .avatar{height:88%;bottom:0;left:62%}.begin .gloed{left:62%}.begin::after{display:none}
+  .begintekst{left:var(--rand);right:auto;bottom:34px;max-width:42vw}.begintekst .btn{display:inline-flex;margin-top:14px}
+  .v4 .begintekst h1{font-size:clamp(34px,5.4vw,46px)}.v4 .beginlead{display:none}
+  body[data-pagina=home] .mobielcta{display:none}body[data-pagina=home] footer{padding:30px clamp(20px,4.6vw,76px) 24px}
+  .feiten li{width:24vw}.feiten b{font-size:44px;margin-bottom:4px}.feiten span{font-size:14px;line-height:1.35}
+  .f1,.f2{top:17%}.f3,.f4{bottom:9%}.f2,.f4{text-align:right}.draden{display:none}
+  .v4 .vlaktekst{width:min(270px,36vw)}.v4 .vlaktekst h2{font-size:28px;margin-bottom:10px}.vlaktekst p{font-size:15px;line-height:1.45}
+  .ik{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;padding-top:28px;padding-bottom:36px}.ikbeeld{aspect-ratio:1;max-height:74vh}.v4 .iktekst h2{font-size:27px}
+  .v4 .etalage h2{top:18px;font-size:22px}
+  .ring{top:42%}.ring article{width:78vh;margin-left:-39vh;margin-top:-24.4vh}
+  .bijschrift{grid-template-columns:auto minmax(0,1fr) auto;gap:22px;bottom:16px;align-items:center}.v4 .bijschrift h3{font-size:26px}.bijschrift p{font-size:14px;line-height:1.35}
+  .diensten{grid-template-columns:1fr 1fr}.stappen ol{grid-template-columns:1fr 1fr;gap:22px 34px}
+  .spel{height:100vh;height:100svh;min-height:0}.speltekst{top:22px}.v4 .spel h2{font-size:28px}
+  .einde{grid-template-columns:7fr 5fr;padding-top:34px}.eindetekst{padding-bottom:30px}.einde .avatar{height:80vh}.einde .gloed{left:72%}
+  body[data-pagina=home] .voet{grid-template-columns:1.4fr repeat(3,1fr)}body[data-pagina=home] .voet>div:first-child{grid-column:auto;display:block}
+}
+
+/* 25-12: eerste scrollstuk licht in plaats van donkerbruin */
+.waarom .vast100{background:linear-gradient(180deg,#FBF6F3,#F6EADF);color:#432A1B}
+.feiten b{color:#805428}.feiten span{color:#5A3A26}
+.sterdeur{background:#FBF6F3}
+.draden path{stroke:#B98F5C}
+
+/* 25-12: etalage en review licht (op verzoek) */
+.etalage,.dank{background:#F1DAD2;color:#432A1B}
+.etalage .vast100{background:radial-gradient(90% 60% at 50% 42%,#FFF8F4,#F1DAD2 74%);color:#432A1B}
+.etalage .btn.licht{background:#FBF6F3;border:1.5px solid #805428;color:#432A1B}
+.ring .spiegel{opacity:.2}
+.dank img{filter:none}
+.bijschrift p,.los p{color:#5A3A26}.bijschrift .focus{outline-color:#805428}
+
+/* instafeed */
+.instabel{position:relative;text-align:center;padding:clamp(34px,5vw,64px) 0 clamp(30px,4vw,52px);background:linear-gradient(180deg,#FBF6F3,#F6E7E1 60%,#FBF6F3);overflow:hidden}
+.instabel h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.7rem,3.2vw,2.4rem);color:#432A1B;margin:0 16px}
+.bellen{list-style:none;margin:0 auto;padding:30px 24px 34px;display:flex;gap:clamp(10px,1.4vw,20px);max-width:1180px;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}
+.bellen::-webkit-scrollbar{display:none}
+.bellen li{flex:1 0 clamp(124px,32vw,150px);scroll-snap-align:start;animation:dobber 6s ease-in-out infinite}
+.bellen li:nth-child(even){margin-top:30px;animation-delay:-3s}
+.bellen li:nth-child(3n){animation-delay:-1.5s}
+.bellen li:nth-child(3n+1){padding:0 6px}
+.bel{position:relative;display:block;aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(145deg,#fff,#EFDCD6 45%,#C9A87A);box-shadow:0 14px 28px -12px rgba(122,82,52,.4);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.bel img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.bel::after{content:"";position:absolute;inset:6px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 34% 20% at 31% 17%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 62%,rgba(255,255,255,.38) 71%)}
+.bel:hover,.bel:focus-visible{transform:scale(1.09)}
+.bel:focus-visible{outline:2px solid #432A1B;outline-offset:3px}
+.speel{position:absolute;right:8%;bottom:8%;z-index:1;width:30px;height:30px;border-radius:50%;background:#FBF6F3;box-shadow:0 3px 8px rgba(67,42,27,.25)}
+.speel::before{content:"";position:absolute;left:12px;top:9px;border-left:9px solid #432A1B;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.instabel .tekstlink{color:#432A1B}
+@keyframes dobber{50%{translate:0 -10px}}
+@media(prefers-reduced-motion:reduce){.bellen li{animation:none}.bel{transition:none}}
+/* /instafeed */

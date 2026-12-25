@@ -1,0 +1,53 @@
+/* Uitgewerkte merken: portfolio (logo en huisstijl) en verwijzingen op diensten */
+.merken{display:grid;gap:clamp(56px,7vw,96px);margin:clamp(30px,4vw,48px) 0 clamp(56px,7vw,88px)}
+.merk{scroll-margin-top:120px;display:grid;gap:14px;min-width:0}
+.merk .merkkop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:12px}
+.merk h3,.meerlogo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;text-transform:none;margin:0;color:#432A1B}
+.merk h3{font-size:clamp(34px,4vw,50px);line-height:1.05}
+.meerlogo{font-size:clamp(25px,2.6vw,32px)}
+.merk .merkkop p{margin:0;font-size:16px;line-height:1.6;color:var(--zacht)}
+.merk .soort{margin-top:8px!important;font-size:14.5px!important}
+.merkkleuren{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;font-size:13.5px;color:#432A1B}
+.merkkleuren li{display:flex;align-items:center;gap:7px;margin:0;padding:0}
+.merkkleuren li::before{content:none}
+.merkkleuren i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(67,42,27,.16)}
+.merkrij{--gat:14px;display:flex;gap:var(--gat);min-width:0}
+.merkrij .paar{display:contents}
+.merkrij .zoom,.voorna,.merkfilm{flex:var(--v) 1 0;min-width:0;aspect-ratio:var(--v);border-radius:12px;box-shadow:none;position:relative;overflow:hidden;background:#EFDCD6}
+.merkrij .zoom img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.stapeltje{flex:.4 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--gat)}
+.stapeltje .zoom{flex:1 1 0;min-height:0;aspect-ratio:auto}
+.stapeltje .zoom img{position:absolute;inset:0}
+.merkfilm video{display:block;width:100%;height:100%;object-fit:cover}
+.merkfilm .knoppen{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
+.merkfilm button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,248,244,.88);color:#432A1B;display:grid;place-items:center;cursor:pointer;padding:0}
+.merkfilm button:hover{background:#FFF8F4}
+.merkfilm svg{width:24px;height:24px;fill:currentColor}
+.merkfilm .g1,.merkfilm .g2{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.merkfilm .p2,.merkfilm .g1{display:none}
+.merkfilm.loopt .p1{display:none}.merkfilm.loopt .p2{display:inline}
+.merkfilm .geluid[aria-pressed=true] .g1{display:inline}.merkfilm .geluid[aria-pressed=true] .g2{display:none}
+.merkfilm button:focus-visible{outline:2px solid #432A1B;outline-offset:3px}
+.voorna{--s:50%}
+.voorna img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voorna .oud{clip-path:inset(0 calc(100% - var(--s)) 0 0)}
+.voorna span{position:absolute;top:14px;padding:6px 14px;border-radius:99px;background:rgba(255,248,244,.9);color:#432A1B;font-size:13.5px}
+.voorna .lv{left:14px}.voorna .ln{right:14px}
+.voorna .streep{position:absolute;top:0;bottom:0;left:var(--s);width:2px;margin-left:-1px;background:#FFF8F4;pointer-events:none}
+.voorna .streep::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#FFF8F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23805428' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 6px 18px -6px rgba(67,42,27,.5)}
+.voorna input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.voorna:has(input:focus-visible){outline:2px solid #805428;outline-offset:3px}
+.merkstrip{margin:4px 0 26px}
+.merkstrip>p{margin:0 0 10px;font-size:14.5px;color:var(--zacht)}
+.merkstrip>div{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:14px}
+.merkstrip a{display:block;color:#432A1B;text-decoration:none;font-size:14.5px}
+.merkstrip img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:10px;margin-bottom:7px}
+.merkstrip a:hover span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+  .merk .merkkop{grid-template-columns:minmax(0,1fr)}
+  .merkrij{--gat:10px;flex-direction:column}
+  .merkrij>.breed{flex:none;width:100%}
+  .merkrij .paar{display:flex;gap:var(--gat)}
+  .merkrij .stapeltje{flex-grow:.44}
+  .merk{gap:10px}
+}

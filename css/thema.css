@@ -1,0 +1,262 @@
+/* Thema Poederroze & champagne (gekozen 12-12-2026): zacht, vrouwelijk en elegant; diep pruim voor tekst en donkere vlakken. */
+:root{--creme:#FBF6F3;--zand:#F4E6E1;--taupe:#EBD6CF;--bordeaux:#432A1B;--bordeaux2:#33200F;--brons:#A8865C;--goud:#C9A87A;--inkt:#3A2619;--zacht:#75604F;--licht:#FBF6F3;--blauw:#EFDCD6;--blauw2:#E4C6BD}
+.donker h1 em,.donker h2 em,.donker h3 em,.donker .kicker,.uitgelicht h2 em,.uitgelicht .kicker{color:#E6CFA6}
+.cijfers b{color:var(--brons)}
+header.vast{background:rgba(251,246,243,.88)}
+.scene .label,.reden.foto div{background:rgba(251,246,243,.88)}
+.scene .foto{border-radius:999px 999px 24px 24px}
+.kaart,.pakket,.reden,.stijl{border-radius:18px}
+.btn{box-shadow:0 10px 24px -14px rgba(67,42,27,.5)}
+h1 em,h2 em{background:linear-gradient(100deg,#B08A5C,#D9BE94 45%,#B08A5C);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* animatie: zachte rozé en champagne wolken achter de hero */
+.wolk{position:absolute;border-radius:50%;filter:blur(64px);opacity:.6;pointer-events:none;z-index:0;animation:wolk 20s ease-in-out infinite alternate}
+.wolk.w1{width:440px;height:440px;background:#F1D6CF;left:-120px;top:-60px}
+.wolk.w2{width:360px;height:360px;background:#EBDCC0;right:5%;top:30%;animation-duration:24s;animation-delay:-6s}
+.wolk.w3{width:300px;height:300px;background:#F6E4E0;left:35%;bottom:-80px;animation-duration:28s}
+@keyframes wolk{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.15)}100%{transform:translate(-40px,30px) scale(.92)}}
+.hero{overflow:hidden}.hero>*{position:relative;z-index:1}.hero .wolk{position:absolute}
+@media(prefers-reduced-motion:reduce){.wolk{animation:none}}
+.preview{background:#33200F;color:#F1E2DC;border-image:linear-gradient(90deg,transparent,#C9A87A 30%,#F3E3C3 50%,#C9A87A 70%,transparent) 1}.preview b{color:#F3E3C3}.preview a{color:#EFDCD6}
+/* leesbaarheid bovenaan: donkerder accent op roze */
+:root{--brons:#8A6A42}
+.kicker{color:var(--bordeaux)}
+.kicker::before{background:var(--goud)}
+h1 em,h2 em{background:linear-gradient(100deg,#8E6A3E,#B8935F 45%,#8E6A3E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.donker h1 em,.donker h2 em,.uitgelicht h2 em{background:linear-gradient(100deg,#D9BE94,#F3E3C3 45%,#D9BE94);-webkit-background-clip:text;background-clip:text}
+.donker .kicker,.uitgelicht .kicker{color:#E6CFA6}
+.lead{color:#5E4752}
+/* typografie (12-12): Cormorant Garamond koppen in gewone schrijfwijze, Jost voor tekst. Geen kapitalen meer. */
+body,button,input,select,textarea,.cursor span{font-family:Jost,Arial,sans-serif}
+h1,h2,h3,.citaat,.conclusie p,.lint span,.scene .label strong,.s1 strong,.overlay ol a{font-family:"Cormorant Garamond",Georgia,serif;text-transform:none;letter-spacing:0;font-weight:500}
+h1{line-height:1.02}h2,h3{line-height:1.08}
+h1 em,h2 em,h3 em,.citaat em{font-weight:500;font-style:italic}
+h1{font-size:clamp(46px,6.4vw,92px)}
+.lint span{letter-spacing:.01em;font-style:italic}
+.scene .label strong{font-size:19px}
+.gordijn .naam{font-family:"Cormorant Garamond",serif;font-weight:500}
+.groottekst,.cijfers b,.lijst .nr,.tekens .nr,.stapel .groot,.prijs,summary,.dienst .nr,.beloftes b{font-family:"Cormorant Garamond",Georgia,serif;text-transform:none;font-weight:500}
+.btn,.menuknop,.overlay ol a small,.prijs small,.stijl .bol,.s2 strong,.s3 strong,.voet h3,.lb button{font-family:Jost,Arial,sans-serif}
+/* klantwerk: hele beelden tonen, drie naast elkaar */
+.pf.klant article,.pf.klant article:nth-child(n){grid-column:span 3}
+.pf.klant .zoom img{aspect-ratio:4/5;height:auto;width:100%;object-fit:cover}
+.pf.klant .info{flex-direction:column;gap:10px}
+@media(max-width:900px){.pf.klant article,.pf.klant article:nth-child(n){grid-column:span 12}}
+/* ===== compact (12-12): kleinere beelden, minder witruimte, smallere inhoud ===== */
+.wrap,.nav,.kop,.hero,.voet,.copy{max-width:1140px}
+.band{padding:clamp(48px,6vw,88px) var(--pad)}
+h1{font-size:clamp(38px,4.8vw,66px)}
+h2{font-size:clamp(28px,3.2vw,44px)}
+.kop{padding:clamp(36px,5vw,72px) var(--pad) clamp(28px,4vw,48px)}
+.kop h1{font-size:clamp(40px,5vw,72px)}
+.kopbeeld{height:clamp(200px,30vw,380px);max-width:1140px;margin-inline:auto}
+.hero{min-height:0;padding-block:clamp(32px,5vw,64px)}
+.scene{max-width:440px;justify-self:center}
+.lead{font-size:17px}
+.btn.groot{min-height:54px;padding:14px 30px;font-size:15px}
+/* galerij en kaarten */
+.galerij figure{width:clamp(200px,19vw,270px)}
+.galerij .intro{width:clamp(260px,26vw,360px)}
+.stapels{margin-top:32px;gap:18px}
+.stapel{max-height:420px}
+.stapel .groot{font-size:clamp(54px,6vw,90px)}
+.stapel .inhoud{padding:clamp(22px,3vw,40px)}
+/* portfolio */
+.pf{gap:18px;margin-top:32px}
+.pf .zoom img{height:clamp(220px,24vw,340px)}
+.pf.klant{grid-template-columns:repeat(12,minmax(0,1fr))}
+.pf.klant .zoom img{height:auto;max-height:360px;aspect-ratio:4/5}
+.pf.klant article,.pf.klant article:nth-child(n){grid-column:span 3}
+.film{gap:14px}
+/* diensten, over, check */
+.dienst{padding:clamp(32px,4vw,56px) 0;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.dienst figure{aspect-ratio:4/3;max-height:340px}
+.checkbeeld{aspect-ratio:4/3.6;max-height:460px}
+.over figure{max-height:440px}
+.citaat{font-size:clamp(28px,3.4vw,48px)}
+.slot h2{font-size:clamp(38px,5vw,76px);margin-bottom:24px}
+.reden{min-height:220px;padding:24px}
+.reden.foto{min-height:260px}
+.redenen,.pakketten{margin-top:32px}
+.uitgelicht{padding:clamp(28px,4vw,52px)}
+.feed{grid-template-columns:repeat(6,minmax(0,1fr));max-width:900px;margin-inline:auto}
+.lijst a{padding:clamp(16px,2vw,26px) 0}
+footer{padding:48px var(--pad) 28px}
+@media(max-width:900px){.pf.klant article,.pf.klant article:nth-child(n){grid-column:span 12}.pf.klant .zoom img{max-height:none}.scene{max-width:380px}.stapel{max-height:none}.dienst{grid-template-columns:minmax(0,1fr)}}
+/* sfeerhero homepage (12-12): groot sfeerbeeld met één zin en één knop */
+.sfeerhero{position:relative;max-width:1380px;margin:0 auto;padding:clamp(20px,3vw,40px) var(--pad) clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,4vw,64px);align-items:center}
+.sfeertekst h1{font-size:clamp(44px,5.6vw,80px);line-height:1;margin-bottom:28px}
+.sfeerbeeld{margin:0;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(67,42,27,.55);aspect-ratio:1122/1040;max-height:min(760px,calc(100svh - 120px));justify-self:end;width:100%}
+.sfeerbeeld img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.sfeerhero{grid-template-columns:minmax(0,1fr)}.sfeerbeeld{order:-1;max-height:none}.sfeertekst{text-align:left}}
+/* portfolio: klantwerk drie naast elkaar (6 beelden = 2 rijen) */
+.pf.klant.drie article,.pf.klant.drie article:nth-child(n){grid-column:span 4}
+.pf.klant.drie .zoom img{max-height:440px}
+@media(max-width:900px){.pf.klant.drie article,.pf.klant.drie article:nth-child(n){grid-column:span 12}.pf.klant.drie .zoom img{max-height:none}}
+/* homepage 19-12: klantenbalk en diensten met foto's */
+.vertrouwd{border-top:1px solid rgba(67,42,27,.1);border-bottom:1px solid rgba(67,42,27,.1);background:#fff8f5}
+.vertrouwd .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap;padding-block:22px}
+.vertrouwd p{margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--zacht)}
+.vertrouwd ul{display:flex;gap:clamp(18px,4vw,56px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:center}
+.vertrouwd li{font:500 clamp(18px,2vw,24px)/1.2 "Cormorant Garamond",serif;color:#432A1B}
+.dkaarten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:36px}
+.dkaart{display:flex;flex-direction:column;background:#fffaf8;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 24px 50px -40px rgba(67,42,27,.5);transition:transform .5s var(--ease),box-shadow .5s}
+.dkaart:hover{transform:translateY(-6px);box-shadow:0 34px 60px -36px rgba(67,42,27,.55)}
+.dkaart figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.dkaart figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.dkaart:hover figure img{transform:scale(1.04)}
+.dkaart>div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px}
+.dkaart .nr{font-size:12px;letter-spacing:.14em;color:#C9A87A}
+.dkaart h3{margin:0;font-size:24px}
+.dkaart p{margin:0;font-size:14px;color:var(--zacht);line-height:1.55}
+.dkaart b{margin-top:6px;font-size:14px;color:#432A1B}
+@media(max-width:1000px){.dkaarten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dkaarten{grid-template-columns:minmax(0,1fr)}}
+.sfeerbeeld{aspect-ratio:5/4}
+.herolead{max-width:420px;font-size:17px;line-height:1.65;color:var(--zacht);margin:0 0 26px}
+@media(max-width:600px){.vertrouwd .wrap{flex-direction:column;gap:8px;padding-block:18px}.vertrouwd ul{gap:8px 18px;max-width:100%}.vertrouwd li{font-size:17px}}
+/* klantlogo's in Gemaakt voor */
+.vertrouwd ul{align-items:center}
+.vertrouwd li img{display:block;height:clamp(34px,3.6vw,46px);width:auto;opacity:.85;transition:opacity .3s}
+.vertrouwd li img:hover{opacity:1}
+.vertrouwd li:nth-child(2) img{height:clamp(42px,4.4vw,56px)}
+@media(max-width:600px){.vertrouwd ul{gap:14px 26px}.vertrouwd li img{height:28px}.vertrouwd li:nth-child(2) img{height:36px}}
+
+/* Juridische pagina's (algemene voorwaarden, privacy, cookies, klachten) */
+.juridisch-band{padding-top:clamp(16px,3vw,40px)}
+.juridisch{max-width:1140px}
+.juridisch>p,.juridisch>ol,.juridisch>ul,.juridisch>h2,.juridisch>.kader,.juridisch>.jurnav{max-width:820px}
+.juridisch h2{font-size:clamp(24px,2.6vw,30px);margin:2.2em 0 .6em}
+.juridisch ol,.juridisch ul{padding-left:1.3em}.juridisch li{margin:.4em 0}
+.juridisch .intro{font-size:18px}
+.juridisch a{color:#432A1B;text-decoration:underline;text-underline-offset:3px}
+.jurnav{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;margin-bottom:28px}
+.jurnav a{text-decoration:none!important}.jurnav a[aria-current]{font-weight:600;text-decoration:underline!important}
+.juridisch .kader{background:#fff;border:1px solid #EFDCD6;border-radius:16px;padding:18px 22px;margin:1.4em 0}
+.juridisch .tabel{overflow-x:auto;margin:1em 0}
+.juridisch table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.5}
+.juridisch th,.juridisch td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #EFDCD6}
+.juridisch th{font-weight:600;background:#F7ECE8}
+.jurvoet{margin-top:3em;font-size:14px;opacity:.8}
+mark.invullen{background:#FFE7A8;color:#432A1B;padding:0 4px;border-radius:4px;font-size:.92em}
+.jurlinks{max-width:1140px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.jurlinks a{color:#D9C9BC;text-decoration:none}.jurlinks a:hover{color:#fff}
+
+/* Prijzen per categorie: logo, website, content (19-12) */
+.pcat{font-size:13px;letter-spacing:.04em;font-style:italic;color:var(--zacht);margin:0 0 6px}
+.pakket.uit .pcat{color:#E6D9CE}
+.extragroep{margin-top:34px}
+.extragroep h3{font-size:21px;margin:0}
+.extragroep .extra{margin-top:12px}
+/* portfolio per onderdeel: logo, website, content */
+.pfnav{padding:4px 0 0}
+.pfnav .wrap{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pfnav a{padding:9px 20px;border-radius:999px;border:1px solid rgba(67,42,27,.18);background:rgba(255,248,245,.9);backdrop-filter:blur(6px);color:#432A1B;font-size:14px;text-decoration:none;transition:background .25s}
+.pfnav a:hover{background:#EFDCD6}
+.pfgroep{scroll-margin-top:140px}
+.pfgroep .pfintro{max-width:560px;margin:10px 0 30px}
+.pfgroep + .pfgroep{padding-top:0}
+/* mobiel menu: kleiner en rustiger (19-12) */
+.overlay{justify-content:flex-start;padding:168px var(--pad) 40px}
+.overlay ol{max-width:420px}
+.overlay ol a{font:500 clamp(22px,5.6vw,28px)/1.2 "Cormorant Garamond",serif;text-transform:none;letter-spacing:.01em;padding:11px 0;gap:14px;align-items:center}
+.overlay ol a small{font:500 11px Jost,sans-serif;letter-spacing:.12em;min-width:20px;opacity:.7}
+.overlay li{border-bottom-color:rgba(255,255,255,.08)}
+.overlay ol a[aria-current=page]{color:#E9CFC7}
+.overlay .onder{margin-top:28px;max-width:420px}
+.overlay .onder .btn{min-height:44px;padding:9px 20px;font-size:14px}
+/* sierlijke titels op de openingsfoto (19-12) */
+.sfeerbeeld{position:relative}
+.fotolabel{position:absolute;display:inline-flex;align-items:center;gap:9px;padding:7px 16px 8px 12px;border-radius:999px;background:rgba(251,246,243,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px -14px rgba(67,42,27,.45);font:italic 500 clamp(15px,1.5vw,21px)/1 "Cormorant Garamond",serif;color:#432A1B;letter-spacing:.01em;white-space:nowrap}
+.fotolabel i{width:7px;height:7px;border-radius:50%;background:#C9A87A;box-shadow:0 0 0 4px rgba(201,168,122,.25)}
+.fl1{left:6%;top:7%}
+.fl2{left:63%;top:30%}
+.fl3{left:72%;top:52%}
+.fototitel{position:absolute;left:5%;bottom:5%;font:italic 500 clamp(24px,2.8vw,40px)/1 "Cormorant Garamond",serif;color:#432A1B;padding:12px 22px 14px;border-radius:18px;background:rgba(251,246,243,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fototitel em{color:#A8845A}
+@media(max-width:600px){.fotolabel{padding:5px 11px 6px 9px;font-size:14px;gap:7px}.fotolabel i{width:6px;height:6px}.fototitel{font-size:22px;padding:9px 15px 11px}}
+/* klantreview (19-12) */
+.review{margin:44px auto 0;max-width:760px;text-align:center;padding:38px clamp(22px,5vw,56px) 34px;border-radius:24px;background:#fff8f5;border:1px solid rgba(67,42,27,.1);position:relative}
+.review::before{content:"\201C";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font:italic 500 96px/1 "Cormorant Garamond",serif;color:#C9A87A}
+.review blockquote{margin:0}
+.review blockquote p{margin:0;font:italic 500 clamp(22px,2.4vw,30px)/1.35 "Cormorant Garamond",serif;color:#432A1B}
+.review blockquote em{color:#A8845A}
+.review figcaption{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;color:var(--zacht)}
+.review figcaption img{height:30px;width:auto;opacity:.85}
+
+/* over ons: het verhaal (24-12). Geen boogvormen (stijlvoorkeur). */
+.over figure{border-radius:var(--r);aspect-ratio:4/3}
+.verhaal{padding-top:0}
+.verhaal article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px clamp(32px,6vw,100px);padding:clamp(28px,3.6vw,48px) 0;border-top:1px solid rgba(201,168,122,.5)}
+.verhaal article h2{margin:0;font-size:clamp(26px,2.8vw,38px)}
+.verhaal article p{margin:0 0 1em;font-size:17px}.verhaal article p:last-child{margin-bottom:0}
+.eersteklant{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+.eersteklant .scherm{display:block;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(67,42,27,.55)}
+.eersteklant .scherm img{display:block;width:100%;height:auto}
+.eersteklant p{font-size:17px}
+.eersteklant .knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:860px){.verhaal article,.eersteklant{grid-template-columns:minmax(0,1fr)}}
+
+/* 25-12: bovenbalk, laadscherm, menu en footer in zachtroze en champagne in plaats van donkerbruin */
+.preview{background:#F1DAD2;color:#5A3A26;border-image:linear-gradient(90deg,transparent,#C9A87A 30%,#C9A87A 70%,transparent) 1}
+.preview b{color:#432A1B}.preview a{color:#6B4423}
+.gordijn{background:linear-gradient(160deg,#FBF6F3,#F1DAD2)}
+.gordijn .merk{color:#6B4423}.gordijn .sub{color:#805428}.gordijn .lijn{stroke:#C9A87A}
+.overlay{background:linear-gradient(170deg,#FBF6F3,#F1DAD2);color:#432A1B}
+.overlay ol a{color:#432A1B}.overlay ol a small{color:#805428;opacity:1}
+.overlay li{border-bottom-color:rgba(128,84,40,.22)}
+.overlay ol a[aria-current=page]{color:#805428}
+.overlay .btn.licht{background:#FBF6F3;border:1.5px solid #805428;color:#432A1B}
+.overlay .btn.lijn{background:none;border:1.5px solid rgba(128,84,40,.45);color:#432A1B}
+footer{background:linear-gradient(180deg,#F6E6E0,#EFD5CC);color:#5A3A26;border-top:1px solid #DDBFA0}
+.voet h3{color:#432A1B}
+.voet a,.jurlinks a{color:#5A3A26}.voet a:hover,.jurlinks a:hover{color:#432A1B;text-decoration:underline;text-underline-offset:4px}
+.copy{border-top-color:rgba(128,84,40,.28)}
+footer :focus-visible,.overlay :focus-visible{outline-color:#432A1B}
+.slot.donker{background:linear-gradient(160deg,#FBF1EC,#E9C1B5);color:#432A1B}
+.slot.donker h2,.slot.donker p{color:#432A1B}.slot.donker h2 em,.slot.donker .kicker{color:#7A4E24}
+.slot.donker .ster{color:#FBF6F3;opacity:.6}
+.slot.donker .btn{background:#FBF6F3;border:1.5px solid #805428;color:#432A1B}
+.slot.donker .btn.lijn,.slot.donker .btn.ghost{background:none}
+.slot.donker .btn:hover{background:#432A1B;color:#FBF6F3}
+@media(max-width:860px){body:not([data-pagina=home]){padding-bottom:0}body:not([data-pagina=home]) footer{padding-bottom:96px}}
+
+/* 25-12: ook de laatste donkerbruine blokken licht (op verzoek) */
+.band.donker{background:linear-gradient(165deg,#FBF1EC,#F1DAD2);color:#432A1B}
+.donker h1 em,.donker h2 em,.donker h3 em{background:none;-webkit-text-fill-color:currentColor;color:#7A4E24}
+.donker .kicker{color:#7A4E24}.donker .lead,.donker p,.donker .noot{color:#5A3A26}
+.band.donker .btn{background:#FBF6F3;border:1.5px solid #805428;color:#432A1B}.band.donker .btn.lijn,.band.donker .btn.ghost{background:none}
+.band.donker .btn:hover{background:#432A1B;color:#FBF6F3}
+.stapel{background:#FBF6F3;border-color:#E4C6BD;box-shadow:0 -18px 44px -34px rgba(128,84,40,.5)}
+.stapel h3{color:#432A1B}.stapel .groot{color:#C9A87A}.stapel li{color:#805428;border-color:#D9BE94}
+.galerij figcaption{color:#5A3A26}.galerij figcaption b{color:#805428}
+.pakket.uit{background:linear-gradient(170deg,#F6DDD5,#E9C1B5);color:#432A1B;border-color:#C9A87A}
+.pakket.uit h3,.pakket.uit .prijs{color:#432A1B}.pakket.uit .voor,.pakket.uit li,.pakket.uit .duur,.pakket.uit .excl,.pakket.uit .pcat,.pakket.uit .prijs small{color:#5A3A26}
+.pakket.uit li{border-color:rgba(128,84,40,.22)}.pakket.uit li::before{background:#805428}
+.pakket.uit .btn{background:#FBF6F3;border:1.5px solid #805428;color:#432A1B}.pakket.uit .btn:hover{background:#432A1B;color:#FBF6F3}
+
+/* lancering */
+.preview.actie{letter-spacing:.02em;font-size:13px;line-height:1.5}
+.preview.actie a{text-decoration:underline;text-underline-offset:3px;font-weight:500;white-space:nowrap}
+#prijsoverzicht{margin:18px 0;text-align:left}
+#prijsoverzicht h4{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.25rem;margin:16px 0 6px}
+#prijsoverzicht ul{list-style:none;margin:0;padding:0}
+#prijsoverzicht li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(201,168,122,.45);font-size:.95rem}
+#prijsoverzicht li span:last-child{white-space:nowrap}
+#prijsoverzicht s{opacity:.55;margin-right:6px}
+
+.actie[hidden]{display:none}
+.actiepop{border:0;border-radius:30px;padding:0;background:transparent;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:#432A1B;overflow:auto}
+.actiepop::backdrop{background:rgba(239,220,214,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.actieglas{position:relative;text-align:center;padding:34px 28px 30px;border-radius:30px;border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 45%,rgba(239,220,214,.45));
+  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:0 30px 70px -20px rgba(122,82,52,.45),inset 0 1px 0 #fff,inset 0 -18px 40px rgba(201,168,122,.18)}
+.actiepop[open] .actieglas{animation:actie-in .5s cubic-bezier(.3,1.4,.6,1)}
+.actiegroot{font-family:"Cormorant Garamond",serif;font-size:clamp(4rem,18vw,5.4rem);line-height:1;margin:0;color:#8A6236}
+.actieglas h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.7rem;line-height:1.15;margin:8px 0 10px;color:#432A1B}
+.actieglas p{margin:0 0 10px}
+.actiedatum{font-size:.85rem;opacity:.8}
+.actieglas .btn{margin-top:10px}
+.actiesluit{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.5);font-size:24px;line-height:1;color:#432A1B;cursor:pointer}
+@keyframes actie-in{from{opacity:0;transform:translateY(18px) scale(.94)}}
+@media(prefers-reduced-motion:reduce){.actiepop[open] .actieglas{animation:none}}
