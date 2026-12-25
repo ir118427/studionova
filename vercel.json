@@ -57,6 +57,17 @@
       ],
       "destination": "https://www.studionova-creative.nl/$1",
       "permanent": true
+    },
+    {
+      "source": "/((?!binnenkort$|kijkje-282e0c47$|api/|css/|js/|img/|fonts/|video/|_vercel/|robots\\.txt$|sitemap\\.xml$).*)",
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "sn_kijk"
+        }
+      ],
+      "destination": "/binnenkort",
+      "permanent": false
     }
   ]
 }

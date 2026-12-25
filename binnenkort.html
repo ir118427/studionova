@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nog even geduld | Studio Nova</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 20px 0;background:radial-gradient(80% 60% at 50% 100%,#EFDCD6,#FBF6F3 75%) fixed;color:#432A1B;font:400 17px/1.6 Jost,Arial,sans-serif;overflow-x:hidden}
+main{width:100%;max-width:1040px;display:grid;justify-items:center;text-align:center;gap:8px}
+.tekst{display:grid;justify-items:center;position:relative;z-index:1}
+.logo{width:96px;height:auto;margin-bottom:22px}
+h1{font:600 clamp(2.7rem,11vw,4.6rem)/1.02 "Cormorant Garamond",serif;margin-bottom:18px}
+h1 em{color:#9C7640;font-weight:500}
+p{max-width:36ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 18px}
+a{color:#432A1B}
+nav a{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border:1.5px solid #C9A87A;border-radius:99px;text-decoration:none;font-weight:500;background:#FBF6F3;transition:background .25s,transform .25s}
+nav a:hover{background:#EFDCD6;transform:translateY(-2px)}
+a:focus-visible{outline:3px solid #805428;outline-offset:3px}
+.groet{font:italic 500 1.5rem "Cormorant Garamond",serif}
+.duo{width:min(300px,70vw);height:auto;align-self:end;animation:adem 5s ease-in-out infinite;transform-origin:50% 100%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.duovak{position:relative;display:grid;justify-items:center}
+.ster{position:absolute;width:22px;height:22px;fill:#C9A87A;animation:flonker 2.8s ease-in-out infinite}
+.s1{left:-6%;top:14%}.s2{right:-8%;top:6%;width:30px;height:30px;animation-delay:.9s}.s3{right:-12%;top:52%;width:16px;height:16px;animation-delay:1.7s}
+@keyframes adem{50%{transform:scale(1.012)}}
+@keyframes flonker{50%{opacity:.25;transform:scale(.7)}}
+@media(min-width:860px){body{padding-top:0}main{grid-template-columns:1.2fr .8fr;align-items:center;min-height:100svh}.tekst{justify-items:start;text-align:left}nav{justify-content:flex-start}.duovak{align-self:end}.duo{width:360px}}
+@media(prefers-reduced-motion:reduce){.duo,.ster{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="tekst">
+    <img class="logo" src="/img/logo-brons.png" alt="Studio Nova">
+    <h1>Nog even <em>geduld</em></h1>
+    <p>Mijn nieuwe website krijgt de laatste puntjes op de i. Binnenkort staat de deur open. Heb je nu al een idee of een vraag? Stuur me gerust een berichtje.</p>
+    <nav aria-label="Contact">
+      <a href="https://wa.me/31685733289">Stuur een WhatsApp</a>
+      <a href="mailto:info@studionova-creative.nl">Mail mij</a>
+      <a href="https://www.instagram.com/studionova.creative">Volg op Instagram</a>
+    </nav>
+    <p class="groet">Tot snel, Studio Nova</p>
+  </div>
+  <div class="duovak">
+    <svg class="ster s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12C8 11 11 8 12 0z"/></svg>
+    <svg class="ster s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12C8 11 11 8 12 0z"/></svg>
+    <svg class="ster s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12C8 11 11 8 12 0z"/></svg>
+    <img class="duo" src="/img/v4/duo-samen/10.webp" alt="">
+  </div>
+</main>
+</body>
+</html>
