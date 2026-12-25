@@ -280,3 +280,10 @@ body[data-pagina=home] .mobielcta{border:1.5px solid #805428}
 @keyframes dobber{50%{translate:0 -10px}}
 @media(prefers-reduced-motion:reduce){.bellen li{animation:none}.bel{transition:none}}
 /* /instafeed */
+
+/* 25-12: titel van de etalage groter, als echte kop (op verzoek) */
+.v4 .etalage h2{left:0;right:0;top:clamp(20px,4vh,56px);margin:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:min(clamp(42px,5vw,70px),9vh);line-height:1.05;color:#432A1B}
+.v4 .etalage h2 em{font-style:italic;font-weight:500;color:#8A6236}
+.v4 .etalage h2::after{content:"✦";display:block;width:140px;margin:6px auto 0;font-size:14px;line-height:1;color:#A67C45;background:linear-gradient(#C9A87A,#C9A87A) left center/52px 1px no-repeat,linear-gradient(#C9A87A,#C9A87A) right center/52px 1px no-repeat}
+.rustig .v4 .etalage h2{margin-bottom:30px}
+@media(min-width:861px){.bijschrift{right:max(var(--rand),108px)}}
