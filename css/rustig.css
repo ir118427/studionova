@@ -1,0 +1,59 @@
+/* Rustige, volwassen uitstraling: eigen werk groot, crème, strakke knoppen */
+.btn{border-radius:6px!important;box-shadow:none}
+.btn::before{border-radius:6px!important}
+.btn.donker,.v4 .btn.donker,.btn.magneet,.v4 .btn.magneet,.btn.mobielcta{background:#432A1B!important;border:1.5px solid #432A1B!important;color:#FBF6F3!important}
+.v4 .voorin{display:grid;gap:36px;padding:136px var(--rand) 56px;background:#FBF6F3;align-items:center}
+.v4 .voorin h1{font-size:clamp(3.2rem,6.2vw,5.6rem);line-height:1.02;margin-bottom:20px}
+.voorin .vtekst p{max-width:36ch;color:#5F4C3D}
+.vacties{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:28px}
+.vwerk{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vwerk figure{margin:0}.vwerk .groot{grid-column:1/-1}
+.vwerk img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:left;border-radius:6px}
+.vwerk .groot img{aspect-ratio:16/10}
+.vwerk figcaption{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding-top:8px;color:#5F4C3D}
+@media(min-width:900px){.v4 .voorin{grid-template-columns:.8fr 1.2fr;gap:64px;min-height:100svh}.vwerk figure:not(.groot) img{aspect-ratio:16/9}}
+.v4 .kern{padding:72px var(--rand);border-top:1px solid rgba(201,168,122,.45);background:#FBF6F3}
+.v4 .kern h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}
+.v4 .kern p{max-width:52ch}
+.kern ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.kern li{border-top:1px solid #C9A87A;padding-top:14px}
+.kern b{display:block;font:500 2.6rem/1 "Cormorant Garamond",serif;color:#805428;margin-bottom:8px}
+.kern span{font-size:15px}
+@media(min-width:900px){.kern ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.v4 .ikbeeld{background:none!important;border-radius:6px}
+.v4 .ikbeeld img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.v4 .ik,.v4 .dank,.v4 .etalage,.v4 .aanbod,.v4 .klok,.v4 .einde,.v4 .instabel{background:#FBF6F3!important}
+.v4 .einde{text-align:center;min-height:0;padding-top:96px;padding-bottom:96px;display:block}
+.v4 .einde .eindetekst{position:static;margin:0 auto;max-width:640px;padding:0 var(--rand);transform:none}
+.v4 .einde .acties{justify-content:center}
+.v4 .instabel .bellen{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:1100px;margin-left:auto;margin-right:auto;padding:0 var(--rand);overflow:visible;list-style:none}
+.v4 .instabel .bellen li{width:auto!important;height:auto!important;margin:0!important;transform:none!important;animation:none!important}
+.v4 .instabel .bel{display:block;width:100%!important;height:auto!important;aspect-ratio:1;border-radius:6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;animation:none!important;overflow:hidden;position:relative}
+.v4 .instabel .bel::before,.v4 .instabel .bel::after{display:none!important}
+.v4 .instabel .bel img{width:100%;height:100%;object-fit:cover;border-radius:6px!important}
+@media(min-width:900px){.v4 .instabel .bellen{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Glamour en luxe: champagne, goudfolie, lijsten om het werk */
+:root{--folie:linear-gradient(105deg,#7C5A2A 0%,#A98449 28%,#CDAA6C 48%,#98743D 70%,#7C5A2A 100%);--zijde:linear-gradient(160deg,#FDFAF7 0%,#F8EDE7 48%,#FCF8F4 100%)}
+.v4 .voorin,.v4 .kern,.v4 .ik,.v4 .dank,.v4 .einde,.v4 .instabel{background:var(--zijde)!important}
+.v4 .voorin h1{font-size:clamp(3.3rem,5.4vw,5.4rem);font-weight:500;line-height:1}
+h1 em,h2 em{font-style:italic;background:var(--folie);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#96733F;padding:0 .08em .08em 0}
+.voorin h1 em{display:inline-block;animation:glans 2.6s ease-out .4s 1 both}
+@keyframes glans{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.voorin h1 em{animation:none}}
+.btn{border-radius:2px!important;letter-spacing:.02em}
+.btn::before{border-radius:2px!important}
+.btn.donker,.v4 .btn.donker,.btn.magneet,.v4 .btn.magneet,.btn.mobielcta{background:linear-gradient(105deg,#C9A668,#EFDBAE 48%,#C29C5E)!important;border:1px solid #9C7A45!important;color:#2F1C0F!important;box-shadow:0 10px 26px -12px rgba(142,106,54,.7)!important}
+.vwerk{gap:22px}
+.vwerk img,.v4 .ikbeeld img{border-radius:0;border:1px solid #C9A87A;padding:7px;background:#FFFDFB;box-shadow:0 26px 50px -28px rgba(110,78,36,.5);box-sizing:border-box}
+.vwerk figcaption{font:italic 500 17px/1.3 "Cormorant Garamond",serif;color:#805428;justify-content:center}
+.vwerk figcaption span+span::before{content:"\2726";font-style:normal;font-size:10px;margin-right:10px;color:#B8935A}
+.v4 .kern{border-top:0;text-align:center}
+.v4 .kern h2::after,.v4 .instabel h2::after{content:"\2726";display:block;width:180px;margin:14px auto 8px;font-size:13px;line-height:1;color:#B8935A;background:linear-gradient(#C9A87A,#C9A87A) left/66px 1px no-repeat,linear-gradient(#C9A87A,#C9A87A) right/66px 1px no-repeat}
+.v4 .kern p{margin-left:auto;margin-right:auto}
+.kern li{border-top:1px solid #C9A87A;box-shadow:inset 0 4px 0 -3px #E6D2AC}
+.kern b{background:var(--folie);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:3.2rem}
+.v4 .instabel h2{margin:0 0 26px!important;line-height:1.2}
+.v4 .instabel .bellen{margin-top:0!important;gap:12px}
+.v4 .instabel .bel{border-radius:0!important;border:1px solid #C9A87A!important;padding:4px!important;background:#FFFDFB!important}
+.v4 .instabel .bel img{border-radius:0!important}
