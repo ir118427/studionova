@@ -327,12 +327,22 @@ body[data-pagina=home] .mobielcta{border:1.5px solid #805428}
 @media(max-height:499px){.podium{--w:36vw;left:58%;bottom:60px}.einde .baanwerk{width:70vh}}
 @media(prefers-reduced-motion:reduce){.vonk,.baanwerk .r2,.maan,.maan img{animation:none}.maan img{rotate:calc(var(--h)*-1)}}
 
-/* rustige opening: tekst links, één stil beeld rechts */
-.begintekst{top:50%;bottom:auto;transform:translateY(-70%);max-width:min(36vw,520px)}
-.v4 .beginlead{left:var(--rand);right:auto;bottom:clamp(30px,8vh,90px);width:min(32vw,400px)}
-.podium{--w:min(36vw,640px,80vh);left:auto;right:calc(var(--rand) + var(--w)*.14);top:50%;bottom:auto;margin-top:calc(var(--w)*-.34)}
-@media(max-width:900px) and (min-height:500px){
-  .begintekst{top:140px;transform:none;left:var(--rand);right:var(--rand);max-width:none}
-  .podium{--w:min(70vw,460px,44vh);left:calc(50% - var(--w)/2);right:auto;top:auto;margin-top:0;bottom:clamp(160px,25vh,250px)}
+/* opening: foto over het hele scherm, titels erop */
+.v4 .begin{background:#d4b0a0;overflow:hidden}
+.heldfoto{position:absolute;inset:0;display:block;pointer-events:none}
+.heldfoto img{width:100%;height:100%;object-fit:cover;object-position:78% 62%;display:block}
+@media(min-aspect-ratio:3/2){
+  .heldfoto{background:linear-gradient(#ccaa98,#d8b6a8 52%,#e2c0b5 68%,#dcb9af)}
+  .heldfoto img{position:absolute;right:0;top:0;width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
 }
-@media(max-height:499px){.begintekst{top:auto;bottom:34px;transform:none}.podium{--w:36vw;right:8vw;left:auto}}
+.begintekst{z-index:2;top:50%;bottom:auto;transform:translateY(-70%);max-width:min(30vw,460px)}
+.v4 .beginlead{z-index:2;left:var(--rand);right:auto;bottom:clamp(30px,8vh,90px);width:min(27vw,360px)}
+@media(max-aspect-ratio:1/1){
+  .v4 .begin::after{display:none}
+  .heldfoto{top:auto;bottom:74px;height:auto}
+  .heldfoto img{height:auto;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 94%,transparent)}
+  .v4 .begin{background:linear-gradient(#d2ae9e 60%,#dcb9af)}
+  .begintekst{top:136px;bottom:auto;transform:none;left:var(--rand);right:var(--rand);max-width:none}
+  .v4 .beginlead{display:none}
+}
+@media(max-height:499px){.begintekst{top:auto;bottom:34px;transform:none}.v4 .beginlead{display:none}}

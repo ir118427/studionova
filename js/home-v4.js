@@ -1,4 +1,4 @@
-/* Homepage versie 4: avatar die beweegt en scènes die meelopen met het scrollen */
+/* Homepage versie 4: scènes die meelopen met het scrollen */
 (() => {
   const rust = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const kan = !rust && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
@@ -11,65 +11,7 @@
   const zacht = t => t * t * (3 - 2 * t);
   const meng = (a, b, t) => a + (b - a) * t;
 
-  let muisX = null, muisTijd = -1e9;
-  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { muisX = e.clientX / innerWidth; muisTijd = performance.now(); } }, { passive: true });
 
-  /* ---- telefoon kantelen: het werk draait naar de kant waar de telefoon naartoe gaat ----
-     kantel is -1 (op de linkerzij) tot 1 (op de rechterzij), null als er niets bekend is */
-  let kantel = null, sensorTijd = -1e9, veeg = null, veegTijd = -1e9;
-  const grof = matchMedia('(pointer: coarse)').matches, DO = window.DeviceOrientationEvent;
-  const opSensor = e => {
-    if (e.beta == null || e.gamma == null) return;
-    // aandeel van de zwaartekracht langs de breedte van het toestel: werkt rechtop, plat en op zijn zij
-    const zij = Math.cos(e.beta * Math.PI / 180) * Math.sin(e.gamma * Math.PI / 180);
-    const wil = klem((Math.abs(zij) < .05 ? 0 : zij - Math.sign(zij) * .05) / .5, -1, 1);
-    kantel = kantel === null ? wil : kantel + (wil - kantel) * .25; sensorTijd = performance.now();
-    document.documentElement.classList.add('kantelt');
-  };
-  const luister = () => { removeEventListener('deviceorientation', opSensor); addEventListener('deviceorientation', opSensor, { passive: true }); };
-  const schermKant = () => { const h = ((screen.orientation && screen.orientation.angle) ?? window.orientation ?? 0); return h === 90 ? -1 : h === 270 || h === -90 ? 1 : 0; };
-  const knop = $('.kantelknop');
-  if (grof && !rust) {
-    const vooraf = window.KANTEL_VOORAF; // alleen in het voorbeeld: daar moet de omgeving de sensor eerst vrijgeven
-    const werkt = ms => new Promise(k => setTimeout(() => k(performance.now() - sensorTijd < ms), ms));
-    if (DO) (async () => {
-      luister();
-      const vrij = vooraf ? await vooraf.stand() : 'granted';
-      if (vrij === 'unavailable' || await werkt(900)) return; // werkt al vanzelf, of kan hier niet
-      if (vrij === 'granted' && typeof DO.requestPermission !== 'function') return;
-      knop.hidden = false;
-      knop.addEventListener('click', async () => { // iPhone: mag pas na een tik en een ja
-        try {
-          if (vrij !== 'granted') await vooraf.vraag();
-          if (typeof DO.requestPermission === 'function') await DO.requestPermission();
-        } catch (e) {}
-        luister();
-        if (await werkt(1200)) { knop.hidden = true; return; }
-        knop.textContent = 'Veeg over het beeld, dan kijken we mee'; knop.disabled = true; setTimeout(() => { knop.hidden = true; }, 5000);
-      });
-    })();
-    // zonder sensor draait het werk met je vinger mee
-    addEventListener('touchmove', e => { veeg = e.touches[0].clientX / innerWidth; veegTijd = performance.now(); }, { passive: true });
-    addEventListener('touchstart', e => { veeg = e.touches[0].clientX / innerWidth; veegTijd = performance.now(); }, { passive: true });
-  }
-  const richting = t => { // 0 is links, 1 is rechts, null is zelf rondkijken
-    if (t - sensorTijd < 1500) return .5 + kantel / 2;
-    if (!grof) return t - muisTijd < 6000 ? klem(muisX * 1.16 - .08) : null;
-    const s = schermKant(); if (s) return .5 + s / 2;
-    return t - veegTijd < 2500 ? klem(veeg * 1.16 - .08) : null;
-  };
-
-  /* ---- de stapel werk staat stil en kantelt alleen mee met muis of telefoon ---- */
-  const podium = $('.podium'), dek = $('.dek'), ramen = $$('.raam', dek);
-  let zicht = false, ry = 0;
-  const lus = t => {
-    if (!zicht) return; requestAnimationFrame(lus);
-    const k = richting(t), doel = ((k === null ? .5 : k) - .5) * 16;
-    ry += (doel - ry) * .06; dek.style.transform = `rotateX(5deg) rotateY(${ry.toFixed(2)}deg)`;
-  };
-  if (!rust) {
-    new IntersectionObserver(([e]) => { if (e.isIntersecting && !zicht) { zicht = true; requestAnimationFrame(lus); } else if (!e.isIntersecting) zicht = false; }).observe(podium);
-  }
   const kaarten4 = $('.merkkaarten'), baan = $('.baanwerk');
   const open = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('open'); }), { threshold: .35 });
   open.observe(kaarten4); open.observe(baan);
@@ -78,9 +20,9 @@
   gsap.registerPlugin(ScrollTrigger);
   const scene = (el, fn) => { const st = ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: s => fn(s.progress), onRefresh: s => fn(s.progress) }); fn(st.progress); return st; };
 
-  gsap.from('.begin .podium', { yPercent: 14, opacity: 0, duration: 1.5, ease: 'expo.out', delay: .15 });
+  gsap.from('.begin .heldfoto img', { scale: 1.08, duration: 2.2, ease: 'expo.out' });
   gsap.from('.begintekst > *, .beginlead', { y: 34, opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', delay: .45, clearProps: 'transform,opacity' });
-  gsap.to('.begin .podium', { scale: 1.07, ease: 'none', scrollTrigger: { trigger: '.waarom', start: 'top bottom', end: 'top top', scrub: true } });
+  gsap.to('.begin .heldfoto', { scale: 1.07, ease: 'none', scrollTrigger: { trigger: '.waarom', start: 'top bottom', end: 'top top', scrub: true } });
 
   /* ---- vlak krimpt tot kaart, feiten tellen, ster gaat open ---- */
   const vlak = $('.vlak'), deur = $('.sterdeur'), vt = $('.vlaktekst'), feiten = $$('.feiten li'), draden = $$('.draden path');
