@@ -27,9 +27,9 @@
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/thema.css">
+<link rel="stylesheet" href="css/hulp.css">
 <link rel="stylesheet" href="css/intake.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.studionova-creative.nl/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.studionova-creative.nl/contact"}]}]</script>
-<link rel="stylesheet" href="css/rustig.css">
 </head>
 <body data-pagina="contact">
 <a class="skip" href="#inhoud">Direct naar de inhoud</a>
@@ -56,7 +56,9 @@
 <section class="kop">
   <div><p class="kicker r">Contact</p><h1 data-split>Laten we <em>kennismaken</em></h1></div>
   <div><p class="lead r" data-d=".2">Vertel kort over je bedrijf en je idee. In een gratis intake bespreken we wat je nodig hebt, daarna krijg je een voorstel met vaste prijs en planning.</p></div>
-</section><!--hulp--><section class="band" id="intake" style="padding-top:clamp(24px,4vw,60px)" aria-labelledby="intake-titel">
+</section><!--hulp--><section class="hulp" aria-label="Hulp bij het kiezen"><div class="hulpkaart">
+  <div class="ballon"><p class="hulpkop">Hoi! Heb je een vraag?</p><p class="hulpzin" aria-live="polite">Misschien weet ik het antwoord al.</p><div class="keuzes"><button type="button" data-zeg="Nee, de intake is altijd gratis. Kies je na een intake op locatie voor een opdracht, dan komen de kosten van het bezoek op de factuur.">Kost de intake iets?</button><button type="button" data-zeg="Dat mag telefonisch of op locatie. Je kiest het zelf in het formulier.">Waar spreken we af?</button><button type="button" data-zeg="Een voorstel met een vaste prijs en planning.">Wat krijg ik daarna?</button></div></div>
+</div></section><!--/hulp--><section class="band" id="intake" style="padding-top:clamp(24px,4vw,60px)" aria-labelledby="intake-titel">
   <div class="wrap intakevak">
     <h2 id="intake-titel" data-split>Vraag een <em>intake</em> aan</h2>
     <p class="intro">Vertel me kort over je bedrijf en wat je wilt laten maken. Je mag gewoon in je eigen woorden schrijven. Steekwoorden zijn ook prima. Binnen twee werkdagen neem ik contact met je op om een kennismaking te plannen.</p>
@@ -160,6 +162,7 @@
 <script src="js/offerte.js"></script>
 <script src="js/site.js"></script>
 <script src="js/intake.js"></script>
+<script src="js/hulp.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="js/actie.js"></script>
 </body>
