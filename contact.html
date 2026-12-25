@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/thema.css">
 <link rel="stylesheet" href="css/hulp.css">
+<link rel="stylesheet" href="css/intake.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.studionova-creative.nl/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.studionova-creative.nl/contact"}]}]</script>
 </head>
 <body data-pagina="contact">
@@ -59,49 +60,75 @@
   <div class="meisje"><canvas width="420" height="930" role="img" aria-label="Cartoonmeisje met krullen, een witte blouse en een groot gouden potlood zwaait naar je"></canvas><noscript><img src="img/v4/hulp/08.webp" alt="" width="420" height="930"></noscript></div>
   <div class="ballon"><p class="hulpkop">Hoi! Heb je een vraag?</p><p class="hulpzin" aria-live="polite">Misschien weet ik het antwoord al.</p><div class="keuzes"><button type="button" data-zeg="Nee, de intake is altijd gratis. Kies je na een intake op locatie voor een opdracht, dan komen de kosten van het bezoek op de factuur.">Kost de intake iets?</button><button type="button" data-zeg="Dat mag telefonisch of op locatie. Je kiest het zelf in het formulier.">Waar spreken we af?</button><button type="button" data-zeg="Een voorstel met een vaste prijs en planning.">Wat krijg ik daarna?</button></div></div>
 </div></section><!--/hulp--><section class="band" id="intake" style="padding-top:clamp(24px,4vw,60px)" aria-labelledby="intake-titel">
-  <div class="wrap intake">
-    <div>
-      <h2 id="intake-titel" data-split>Vraag je <em>offerte</em> aan</h2>
-      <p class="r">Na het versturen zie je meteen de prijzen. De intake is telefonisch of op locatie. Een intake is altijd gratis. Kies je na een intake op locatie voor een opdracht, dan komen de kosten van het bezoek op de factuur.</p>
-      <ul class="beloftes">
-        <li class="r"><b>1</b><span>Je vult het formulier in, dat kost 2 minuten.</span></li>
-        <li class="r" data-d=".08"><b>2</b><span>Binnen 2 werkdagen hoor je van me met een voorstel voor een moment.</span></li>
-        <li class="r" data-d=".16"><b>3</b><span>We spreken elkaar telefonisch of op locatie, helemaal vrijblijvend.</span></li>
-      </ul>
-    </div>
-    <form id="intakeForm" class="r" novalidate>
+  <div class="wrap intakevak">
+    <h2 id="intake-titel" data-split>Vraag een <em>intake</em> aan</h2>
+    <p class="intro">Vertel me kort over je bedrijf en wat je wilt laten maken. Je mag gewoon in je eigen woorden schrijven. Steekwoorden zijn ook prima. Binnen twee werkdagen neem ik contact met je op om een kennismaking te plannen.</p>
+    <form id="intakeForm" novalidate>
+      <noscript><p>Zet JavaScript aan om het formulier te gebruiken, of mail naar info@studionova-creative.nl.</p></noscript>
       <div id="formVelden">
-        <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <fieldset class="keuzes" id="interesse">
-          <legend>Waar ben je naar op zoek?</legend>
-          <label><input type="checkbox" name="interesse" value="Logo"><span>Logo</span></label><label><input type="checkbox" name="interesse" value="Website"><span>Website</span></label><label><input type="checkbox" name="interesse" value="Webshop"><span>Webshop</span></label><label><input type="checkbox" name="interesse" value="Instagramstijl"><span>Instagramstijl</span></label><label><input type="checkbox" name="interesse" value="Canva-sjablonen"><span>Canva-sjablonen</span></label>
-        </fieldset>
-        <div class="rij">
-          <div class="veld"><label for="naam">Naam</label><input id="naam" name="naam" autocomplete="name" required><p class="fout">Vul je naam in.</p></div>
-          <div class="veld"><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email" required><p class="fout">Vul een geldig e-mailadres in.</p></div>
+        <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" class="valkuil">
+        <p class="stapteller" id="stapteller" aria-live="polite">Stap 1 van 3</p>
+        <div class="voortgang" aria-hidden="true"><i></i></div>
+
+        <section class="stap" data-stap="1">
+          <h3 tabindex="-1">Waar kan ik je mee helpen?</h3>
+          <fieldset class="dienstkeuze" data-groep="dienst"><legend>Je mag meerdere diensten kiezen.</legend><label><input type="checkbox" name="dienst" value="Website"><span><b>Website</b></span></label><label><input type="checkbox" name="dienst" value="Webshop"><span><b>Webshop</b></span></label><label><input type="checkbox" name="dienst" value="Logo"><span><b>Logo</b></span></label><label><input type="checkbox" name="dienst" value="Complete huisstijl"><span><b>Complete huisstijl</b></span></label><label><input type="checkbox" name="dienst" value="Complete Instagram-branding"><span><b>Complete Instagram-branding</b><small>Profielstijl, highlights en templates voor posts en stories.</small></span></label><label><input type="checkbox" name="dienst" value="Iets anders"><span><b>Iets anders</b></span></label><p class="fout">Kies nog even minstens één dienst.</p></fieldset>
+          <div id="andersVeld" hidden><div class="veld"><label for="anders">Wat zou je willen laten maken?</label><p class="hulptekst" id="anders-hulp">Ook als het niet op mijn website staat, hoor ik graag jouw idee.</p><textarea id="anders" name="anders" aria-describedby="anders-hulp" data-verplicht maxlength=3000 rows=5></textarea><p class="fout">Vul dit nog even in.</p></div></div>
+        </section>
+
+        <section class="stap" data-stap="2" hidden>
+          <h3 tabindex="-1">Vertel me over je bedrijf en je wensen</h3>
+          <div class="veld"><label for="bedrijf">Hoe heet je bedrijf of merk?</label><p class="hulptekst" id="bedrijf-hulp">Ben je nog aan het starten? Een voorlopige naam is ook prima.</p><input id="bedrijf" name="bedrijf" aria-describedby="bedrijf-hulp" data-verplicht autocomplete="organization" maxlength=150><p class="fout">Vul dit nog even in.</p></div>
+          <div class="veld"><label for="doet">Wat doet je bedrijf en voor wie?</label><p class="hulptekst" id="doet-hulp">Bijvoorbeeld: ik ben bruidsstyliste en verzorg haar en make-up voor bruiden.</p><textarea id="doet" name="doet" aria-describedby="doet-hulp" data-verplicht maxlength=2000></textarea><p class="fout">Vul dit nog even in.</p></div>
+          <fieldset class="antwoorden" data-groep="logo"><legend>Heb je al een logo?</legend><label><input type="radio" name="logo" value="Ja, dat wil ik behouden"><span>Ja, dat wil ik behouden</span></label><label><input type="radio" name="logo" value="Ja, dat wil ik vernieuwen"><span>Ja, dat wil ik vernieuwen</span></label><label><input type="radio" name="logo" value="Nee, nog niet"><span>Nee, nog niet</span></label><p class="fout">Kies nog even een antwoord.</p></fieldset>
+          <div id="logoUpload" hidden><div class="veld upload"><label class="uploadknop" for="logoBestand"><input type="file" id="logoBestand" accept=".png,.jpg,.jpeg,.webp,.heic,.svg,.pdf,.ai,.eps,image/*"><span>Upload je huidige logo</span></label><p class="bestandsnaam" aria-live="polite"></p><button type="button" class="weg" hidden>Bestand verwijderen</button><p class="fout"></p></div><p class="hulptekst">Dit mag ook later.</p></div>
+          <div class="dienstblok" data-dienst="Website" hidden><h4>Website</h4><div class="veld"><label for="w-website">Wat wil je op je website laten zien en wat wil je dat bezoekers er kunnen doen?</label><p class="hulptekst" id="w-website-hulp">Denk aan je werk bekijken, een afspraak boeken, een offerte aanvragen of contact opnemen via WhatsApp.</p><textarea id="w-website" name="w-website" aria-describedby="w-website-hulp" data-verplicht maxlength=3000></textarea><p class="fout">Vul dit nog even in.</p></div></div><div class="dienstblok" data-dienst="Webshop" hidden><h4>Webshop</h4><div class="veld"><label for="w-webshop">Wat wil je verkopen en wat moeten klanten bij het bestellen kunnen kiezen?</label><p class="hulptekst" id="w-webshop-hulp">Denk aan maten, kleuren, personalisatie, bezorgen of afhalen.</p><textarea id="w-webshop" name="w-webshop" aria-describedby="w-webshop-hulp" data-verplicht maxlength=3000></textarea><p class="fout">Vul dit nog even in.</p></div></div><div class="dienstblok" data-dienst="Logo" hidden><h4>Logo</h4><div class="veld"><label for="w-logo">Welke naam moet er precies in het logo staan en welke uitstraling zoek je?</label><p class="hulptekst" id="w-logo-hulp">Vermeld eventueel een slogan, initialen, kleuren of een symbool dat iets voor je betekent.</p><textarea id="w-logo" name="w-logo" aria-describedby="w-logo-hulp" data-verplicht maxlength=3000></textarea><p class="fout">Vul dit nog even in.</p></div></div><div class="dienstblok" data-dienst="Complete huisstijl" hidden><h4>Complete huisstijl</h4><div class="veld"><label for="w-huisstijl">Welke uitstraling wil je voor je merk en waar wil je de huisstijl gebruiken?</label><p class="hulptekst" id="w-huisstijl-hulp">Denk aan je website, visitekaartjes, verpakkingen of drukwerk.</p><textarea id="w-huisstijl" name="w-huisstijl" aria-describedby="w-huisstijl-hulp" data-verplicht maxlength=3000></textarea><p class="fout">Vul dit nog even in.</p></div></div><div class="dienstblok" data-dienst="Complete Instagram-branding" hidden><h4>Complete Instagram-branding</h4><div class="veld"><label for="w-instagram">Hoe wil je dat je profiel eruitziet en welke onderdelen wil je laten ontwerpen?</label><p class="hulptekst" id="w-instagram-hulp">Denk aan highlightcovers, een herkenbare feed, carrouselposts, storytemplates of reelcovers.</p><textarea id="w-instagram" name="w-instagram" aria-describedby="w-instagram-hulp" data-verplicht maxlength=3000></textarea><p class="fout">Vul dit nog even in.</p></div></div><div class="dienstblok" data-dienst="Iets anders" hidden><h4>Iets anders</h4><p class="hulptekst">Dit schreef je in stap 1. Aanpassen kan met de knop Vorige.</p><p class="citaat" id="andersCitaat"></p></div>
+          <div class="dienstblok">
+            <h4>Voorbeelden</h4>
+            <fieldset class="vrij"><legend>Heb je voorbeelden van een stijl die je mooi vindt? <em>(optioneel)</em></legend>
+              <div class="veld"><label for="vbLink">Plak een link</label><input id="vbLink" name="vbLink" type="url" inputmode="url" placeholder="https://" maxlength=500><p class="fout">Vul dit nog even in.</p></div>
+              <div class="veld upload"><label class="uploadknop" for="vbBestand"><input type="file" id="vbBestand" accept=".png,.jpg,.jpeg,.webp,.heic,image/*"><span>Of upload een afbeelding</span></label><p class="bestandsnaam" aria-live="polite"></p><button type="button" class="weg" hidden>Bestand verwijderen</button><p class="fout"></p></div>
+              <div class="veld"><label for="vbUitleg">Wat spreekt je hierin aan?</label><textarea id="vbUitleg" name="vbUitleg" maxlength=2000 rows=3></textarea><p class="fout">Vul dit nog even in.</p></div>
+            </fieldset>
+          </div>
+          <fieldset class="antwoorden" data-groep="ai"><legend>Mag ik AI gebruiken om beelden voor jouw project te maken?</legend><label><input type="radio" name="ai" value="Ja, ik sta open voor AI-beelden."><span>Ja, ik sta open voor AI-beelden.</span></label><label><input type="radio" name="ai" value="Ja, zolang de beelden er natuurlijk en realistisch uitzien."><span>Ja, zolang de beelden er natuurlijk en realistisch uitzien.</span></label><label><input type="radio" name="ai" value="Alleen na overleg. Ik wil vooraf weten waarvoor je AI wilt gebruiken."><span>Alleen na overleg. Ik wil vooraf weten waarvoor je AI wilt gebruiken.</span></label><label><input type="radio" name="ai" value="Nee, ik wil geen AI-gegenereerde beelden."><span>Nee, ik wil geen AI-gegenereerde beelden.</span></label><label><input type="radio" name="ai" value="Ik weet het nog niet. Dit bespreek ik graag tijdens de intake."><span>Ik weet het nog niet. Dit bespreek ik graag tijdens de intake.</span></label><p class="fout">Kies nog even een antwoord.</p></fieldset>
+        </section>
+
+        <section class="stap" data-stap="3" hidden>
+          <h3 tabindex="-1">Hoe kan ik je bereiken?</h3>
+          <div class="rij">
+            <div class="veld"><label for="voornaam">Voornaam</label><input id="voornaam" name="voornaam" data-verplicht autocomplete="given-name" maxlength=80><p class="fout">Vul dit nog even in.</p></div>
+            <div class="veld"><label for="achternaam">Achternaam</label><input id="achternaam" name="achternaam" data-verplicht autocomplete="family-name" maxlength=80><p class="fout">Vul dit nog even in.</p></div>
+          </div>
+          <div class="veld"><label for="email">E-mailadres</label><input id="email" name="email" data-verplicht type="email" inputmode="email" autocomplete="email" maxlength=200><p class="fout">Vul een geldig e-mailadres in.</p></div>
+          <div class="veld"><label for="tel">Telefoonnummer</label><input id="tel" name="tel" data-verplicht type="tel" inputmode="tel" autocomplete="tel" maxlength=40><p class="fout">Vul een geldig telefoonnummer in.</p></div>
+          <fieldset class="antwoorden" data-groep="vorm"><legend>Hoe wil je kennismaken?</legend><label><input type="radio" name="vorm" value="Telefonisch"><span>Telefonisch</span></label><label><input type="radio" name="vorm" value="Op locatie"><span>Op locatie</span></label><p class="fout">Kies nog even een antwoord.</p></fieldset>
+          <div id="adres" hidden>
+            <p class="bezoek">Het gesprek is gratis. Geef je mij na het bezoek de opdracht, dan komen de bezoekkosten op je factuur. Dat is € 0,35 per kilometer voor de heen- en terugrit plus parkeerkosten, exclusief btw.</p>
+            <div class="veld"><label for="straat">Straat</label><input id="straat" name="straat" data-verplicht autocomplete="address-line1" maxlength=150><p class="fout">Vul dit nog even in.</p></div>
+            <div class="rij">
+              <div class="veld"><label for="huisnummer">Huisnummer</label><input id="huisnummer" name="huisnummer" data-verplicht autocomplete="address-line2" maxlength=20><p class="fout">Vul dit nog even in.</p></div>
+              <div class="veld"><label for="toevoeging">Toevoeging <em>(optioneel)</em></label><input id="toevoeging" name="toevoeging" autocomplete="address-line3" maxlength=20><p class="fout">Vul dit nog even in.</p></div>
+            </div>
+            <div class="rij">
+              <div class="veld"><label for="postcode">Postcode</label><input id="postcode" name="postcode" data-verplicht autocomplete="postal-code" maxlength=12><p class="fout">Vul dit nog even in.</p></div>
+              <div class="veld"><label for="plaats">Plaats</label><input id="plaats" name="plaats" data-verplicht autocomplete="address-level2" maxlength=100><p class="fout">Vul dit nog even in.</p></div>
+            </div>
+          </div>
+          <p class="klein">Je gegevens en bestanden gebruik ik alleen voor je aanvraag. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
+        </section>
+
+        <p class="melding" id="melding" role="alert" hidden></p>
+        <div class="stapknoppen">
+          <button class="btn ghost" type="button" id="vorige" hidden>Vorige</button>
+          <button class="btn" type="button" id="volgende">Volgende</button>
+          <button class="btn" type="submit" id="verstuur" hidden>Vraag mijn intake aan</button>
         </div>
-        <div class="rij">
-          <div class="veld"><label for="bedrijf">Bedrijfsnaam (optioneel)</label><input id="bedrijf" name="bedrijf" autocomplete="organization"></div>
-          <div class="veld"><label for="tel">Telefoon (optioneel)</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
-        </div>
-        <div class="rij">
-          <div class="veld"><label for="budget">Budget</label><select id="budget" name="budget"><option>Weet ik nog niet</option><option>Tot €500</option><option>€500 – €1.000</option><option>€1.000 – €2.000</option><option>Meer dan €2.000</option></select></div>
-          <div class="veld"><label for="vorm">Hoe wil je de intake?</label><select id="vorm" name="vorm"><option>Telefonisch</option><option>Op locatie</option></select></div>
-        </div>
-        <div class="rij">
-          <div class="veld"><label for="plaats">Plaats (bij intake op locatie)</label><input id="plaats" name="plaats" autocomplete="address-level2"></div>
-          <div class="veld"><label for="moment">Voorkeur voor moment</label><select id="moment" name="moment"><option>Maakt niet uit</option><option>Ochtend</option><option>Middag</option><option>Avond</option></select></div>
-        </div>
-        <div class="veld"><label for="bericht">Vertel kort over je bedrijf en je idee</label><textarea id="bericht" name="bericht" placeholder="Bijvoorbeeld: ik heb een bruidsatelier en wil een website waar klanten direct een pasafspraak kunnen maken."></textarea></div>
-        <button class="btn groot" type="submit" style="width:100%">Vraag offerte aan <span class="pijl" aria-hidden="true">→</span></button>
-        <p class="klein">Je gegevens gebruik ik alleen om contact met je op te nemen over je aanvraag. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
       </div>
       <div class="bedankt" id="bedankt" role="status" aria-live="polite">
-        <h3 tabindex="-1">Bijna <em>klaar</em></h3>
-        <p id="viaSite" hidden>Dankjewel, je aanvraag is binnen. Je hoort binnen 2 werkdagen van me.</p>
-        <p id="viaMail">Je e-mailprogramma opent met je aanvraag. Verstuur die mail en je hoort binnen 2 werkdagen van me. Opent er niets? Mail je aanvraag dan naar <b class="mailtekst"></b> of stuur een DM op Instagram.</p>
+        <p class="dank" tabindex="-1">Bedankt voor je aanvraag! Ik heb je wensen ontvangen. Binnen twee werkdagen neem ik contact met je op om een kennismaking te plannen.</p>
+        <p class="groet">Liefs, Ihsane | Studio Nova</p>
         <div id="prijsoverzicht"></div>
-        <button class="btn ghost" type="button" id="opnieuw">Aanvraag aanpassen</button>
       </div>
     </form>
   </div>
@@ -135,6 +162,7 @@
 <script src="js/lib/lenis.min.js"></script>
 <script src="js/offerte.js"></script>
 <script src="js/site.js"></script>
+<script src="js/intake.js"></script>
 <script src="js/hulp.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="js/actie.js"></script>
