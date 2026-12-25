@@ -281,3 +281,15 @@
     document.getElementById('opnieuw').addEventListener('click', () => { velden.hidden = false; bedankt.classList.remove('toon'); document.getElementById('naam').focus(); });
   }
 }
+
+// WhatsApp-knop op elke pagina
+(function () {
+  const a = document.createElement('a');
+  a.className = 'whatsknop';
+  a.href = 'https://wa.me/31685733289?text=' + encodeURIComponent('Hallo Studio Nova, ik heb een vraag.');
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.setAttribute('aria-label', 'Stuur Studio Nova een WhatsApp-bericht');
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4a8.6 8.6 0 1 1 3.2 3.1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.9 7.6c.3-.3.8-.3 1-.0l1.1 2.4-.8 1c.8 1.6 2 2.700 3.600 3.500l.9-1 2.300 1.1c.2.9-.5 2.100-1.800 2.200-2.900.2-7.200-3.900-7.200-6.700 0-1.100.4-2 .9-2.500z" fill="currentColor"/></svg>';
+  document.body.appendChild(a);
+})();

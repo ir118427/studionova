@@ -261,3 +261,8 @@ footer :focus-visible,.overlay :focus-visible{outline-color:#432A1B}
 @keyframes actie-in{from{opacity:0;transform:translateY(18px) scale(.94)}}
 @media(prefers-reduced-motion:reduce){.actiepop[open] .actieglas{animation:none}}
 .actiegroot span{display:block;font-size:.32em;line-height:1.2;letter-spacing:.02em}
+.whatsknop{position:fixed;right:26px;bottom:20px;z-index:49;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#FBF6F3;color:#432A1B;border:2px solid #C9A87A;box-shadow:0 14px 30px -14px rgba(67,42,27,.55)}
+body:has(.hulpknop) .whatsknop{bottom:104px}
+.whatsknop:focus-visible{outline:3px solid #432A1B;outline-offset:3px}
+@media(max-width:860px){.whatsknop{right:17px;bottom:84px;width:56px;height:56px}body:has(.hulpknop) .whatsknop{bottom:156px}}
+@media print{.whatsknop{display:none}}
