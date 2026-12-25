@@ -274,9 +274,22 @@
       if (!ok) return;
       const f = new FormData(form), interesse = f.getAll('interesse').join(', ') || 'Nog niet gekozen';
       const tekst = 'Interesse: ' + interesse + '\nNaam: ' + f.get('naam') + '\nE-mail: ' + f.get('email') + '\nBedrijf: ' + (f.get('bedrijf') || '-') + '\nTelefoon: ' + (f.get('tel') || '-') + '\nBudget: ' + f.get('budget') + '\nIntake: ' + f.get('vorm') + (f.get('plaats') ? ' (' + f.get('plaats') + ')' : '') + '\nVoorkeur moment: ' + f.get('moment') + '\n\n' + (f.get('bericht') || '');
-      velden.hidden = true; bedankt.classList.add('toon'); if (window.toonPrijzen) window.toonPrijzen(f.getAll('interesse')); bedankt.querySelector('h3').focus();
-      opslag.weg('sn-pakket'); opslag.weg('sn-stijl');
-      try { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Intake aanvraag: ' + interesse) + '&body=' + encodeURIComponent(tekst); } catch (err) {}
+      const knop = form.querySelector('button[type="submit"]');
+      if (knop.disabled) return;
+      knop.disabled = true;
+      const data = Object.fromEntries(f); data.interesse = interesse;
+      const toon = verstuurd => {
+        knop.disabled = false;
+        bedankt.querySelector('h3').innerHTML = verstuurd ? 'Je aanvraag is <em>verstuurd</em>' : 'Bijna <em>klaar</em>';
+        document.getElementById('viaSite').hidden = !verstuurd; document.getElementById('viaMail').hidden = verstuurd;
+        velden.hidden = true; bedankt.classList.add('toon'); if (window.toonPrijzen) window.toonPrijzen(f.getAll('interesse')); bedankt.querySelector('h3').focus();
+        opslag.weg('sn-pakket'); opslag.weg('sn-stijl');
+        if (!verstuurd) { try { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Intake aanvraag: ' + interesse) + '&body=' + encodeURIComponent(tekst); } catch (err) {} }
+      };
+      // lukt versturen via de site niet, dan opent het mailprogramma van de bezoeker
+      const stop = new AbortController(), klok = setTimeout(() => stop.abort(), 12000);
+      fetch('/api/aanvraag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: stop.signal })
+        .then(r => r.ok ? r.json() : null).then(j => toon(!!(j && j.ok))).catch(() => toon(false)).finally(() => clearTimeout(klok));
     });
     document.getElementById('opnieuw').addEventListener('click', () => { velden.hidden = false; bedankt.classList.remove('toon'); document.getElementById('naam').focus(); });
   }

@@ -71,6 +71,7 @@
     </div>
     <form id="intakeForm" class="r" novalidate>
       <div id="formVelden">
+        <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <fieldset class="keuzes" id="interesse">
           <legend>Waar ben je naar op zoek?</legend>
           <label><input type="checkbox" name="interesse" value="Logo"><span>Logo</span></label><label><input type="checkbox" name="interesse" value="Website"><span>Website</span></label><label><input type="checkbox" name="interesse" value="Webshop"><span>Webshop</span></label><label><input type="checkbox" name="interesse" value="Instagramstijl"><span>Instagramstijl</span></label><label><input type="checkbox" name="interesse" value="Canva-sjablonen"><span>Canva-sjablonen</span></label>
@@ -97,7 +98,8 @@
       </div>
       <div class="bedankt" id="bedankt" role="status" aria-live="polite">
         <h3 tabindex="-1">Bijna <em>klaar</em></h3>
-        <p>Je e-mailprogramma opent met je aanvraag. Verstuur die mail en je hoort binnen 2 werkdagen van me. Opent er niets? Mail je aanvraag dan naar <b class="mailtekst"></b> of stuur een DM op Instagram.</p>
+        <p id="viaSite" hidden>Dankjewel, je aanvraag is binnen. Je hoort binnen 2 werkdagen van me.</p>
+        <p id="viaMail">Je e-mailprogramma opent met je aanvraag. Verstuur die mail en je hoort binnen 2 werkdagen van me. Opent er niets? Mail je aanvraag dan naar <b class="mailtekst"></b> of stuur een DM op Instagram.</p>
         <div id="prijsoverzicht"></div>
         <button class="btn ghost" type="button" id="opnieuw">Aanvraag aanpassen</button>
       </div>
