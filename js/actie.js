@@ -11,10 +11,10 @@
   d.className = 'actiepop';
   d.setAttribute('aria-labelledby', 'actiepop-titel');
   d.innerHTML = '<div class="actieglas"><button type="button" class="actiesluit" aria-label="Sluiten">&times;</button>' +
-    '<p class="actiegroot">15%</p><h2 id="actiepop-titel">We vieren onze nieuwe website</h2>' +
-    '<p>Vier de lancering mee: 15% korting op een nieuw logo, website of iets anders.</p>' +
-    '<p class="actiedatum">Geldig t/m 25 januari 2027. De korting geldt voor elke volledige opdracht, zodra de offerte is getekend en de aanbetaling is gedaan. De volledige 15% gaat in één keer van de aanbetaling af.</p>' +
-    '<a class="btn" href="contact.html#intake">Vraag je offerte aan</a></div>';
+    '<p class="actiegroot">15%</p><h2 id="actiepop-titel">Onze nieuwe website is er!</h2>' +
+    '<p>Dat vieren we graag met jou. Daarom krijg je nu 15% korting op je nieuwe logo, je website of iets anders dat je wilt laten maken.</p>' +
+    '<p class="actiedatum">Je kunt er tot en met 25 januari 2027 gebruik van maken.</p>' +
+    '<a class="btn" href="contact.html#intake">Ja, ik wil 15% korting</a></div>';
   document.body.appendChild(d);
   const sluit = () => d.close();
   d.querySelector('.actiesluit').addEventListener('click', sluit);
