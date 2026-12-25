@@ -59,17 +59,16 @@
     return t - veegTijd < 2500 ? klem(veeg * 1.16 - .08) : null;
   };
 
-  /* ---- de stapel werk draait mee met muis of telefoon, en wisselt ---- */
+  /* ---- de stapel werk staat stil en kantelt alleen mee met muis of telefoon ---- */
   const podium = $('.podium'), dek = $('.dek'), ramen = $$('.raam', dek);
   let zicht = false, ry = 0;
   const lus = t => {
     if (!zicht) return; requestAnimationFrame(lus);
-    const k = richting(t), doel = ((k === null ? .5 + .42 * Math.sin(t / 2600) : k) - .5) * 30;
+    const k = richting(t), doel = ((k === null ? .5 : k) - .5) * 16;
     ry += (doel - ry) * .06; dek.style.transform = `rotateX(5deg) rotateY(${ry.toFixed(2)}deg)`;
   };
   if (!rust) {
     new IntersectionObserver(([e]) => { if (e.isIntersecting && !zicht) { zicht = true; requestAnimationFrame(lus); } else if (!e.isIntersecting) zicht = false; }).observe(podium);
-    setInterval(() => { if (zicht) ramen.forEach(r => { const n = [...r.classList].find(c => /^p\d$/.test(c)); r.classList.replace(n, 'p' + (+n[1] + 2) % 3); }); }, 3600);
   }
   const kaarten4 = $('.merkkaarten'), baan = $('.baanwerk');
   const open = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('open'); }), { threshold: .35 });
@@ -79,11 +78,6 @@
   gsap.registerPlugin(ScrollTrigger);
   const scene = (el, fn) => { const st = ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: s => fn(s.progress), onRefresh: s => fn(s.progress) }); fn(st.progress); return st; };
 
-  /* ---- strook met werk achter de avatar ---- */
-  const rol = $('.rol');
-  $$('img', rol).forEach(i => rol.append(i.cloneNode()));
-  let rx = 0, sy = scrollY;
-  gsap.ticker.add((t, dt) => { if (scrollY > innerHeight * 1.2) return; const d = Math.abs(scrollY - sy); sy = scrollY; const gat = parseFloat(getComputedStyle(rol).columnGap) || 0, half = (rol.scrollWidth + gat) / 2; rx -= dt * .045 + d * .25; if (-rx >= half) rx += half; rol.style.transform = `translate3d(${rx}px,0,0)`; });
   gsap.from('.begin .podium', { yPercent: 14, opacity: 0, duration: 1.5, ease: 'expo.out', delay: .15 });
   gsap.from('.begintekst > *, .beginlead', { y: 34, opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', delay: .45, clearProps: 'transform,opacity' });
   gsap.to('.begin .podium', { scale: 1.07, ease: 'none', scrollTrigger: { trigger: '.waarom', start: 'top bottom', end: 'top top', scrub: true } });

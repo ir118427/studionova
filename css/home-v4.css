@@ -326,3 +326,13 @@ body[data-pagina=home] .mobielcta{border:1.5px solid #805428}
 }
 @media(max-height:499px){.podium{--w:36vw;left:58%;bottom:60px}.einde .baanwerk{width:70vh}}
 @media(prefers-reduced-motion:reduce){.vonk,.baanwerk .r2,.maan,.maan img{animation:none}.maan img{rotate:calc(var(--h)*-1)}}
+
+/* rustige opening: tekst links, één stil beeld rechts */
+.begintekst{top:50%;bottom:auto;transform:translateY(-70%);max-width:min(36vw,520px)}
+.v4 .beginlead{left:var(--rand);right:auto;bottom:clamp(30px,8vh,90px);width:min(32vw,400px)}
+.podium{--w:min(36vw,640px,80vh);left:auto;right:calc(var(--rand) + var(--w)*.14);top:50%;bottom:auto;margin-top:calc(var(--w)*-.34)}
+@media(max-width:900px) and (min-height:500px){
+  .begintekst{top:140px;transform:none;left:var(--rand);right:var(--rand);max-width:none}
+  .podium{--w:min(70vw,460px,44vh);left:calc(50% - var(--w)/2);right:auto;top:auto;margin-top:0;bottom:clamp(160px,25vh,250px)}
+}
+@media(max-height:499px){.begintekst{top:auto;bottom:34px;transform:none}.podium{--w:36vw;right:8vw;left:auto}}
